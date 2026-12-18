@@ -1,0 +1,147 @@
+# Tokyo Jungle for Linux and Steam Deck
+
+A native Linux build of the PS3 game *Tokyo Jungle*, made by static recompilation: the game's PowerPC and SPU code is
+translated to C/C++ and compiled for x86-64, then run on a reimplementation of the PS3 system libraries
+([ps3recomp](https://github.com/sp00nznet/ps3recomp)) with a Vulkan renderer. It is not an emulator.
+
+- Plays Survival mode on Linux desktops and on the Steam Deck (Game Mode, controller, Deck A/B/X/Y button prompts).
+- Renders at 1x to 4x the PS3 resolution. Steady 30 fps at 3x on the Deck, or 60 fps at 1x.
+- This repository holds only scripts and tooling. **It contains no game code or data.** You build from your own copy of
+  the game, and the result is for you alone: never share `game/`, `build/` or the Deck package, because they contain
+  code and data derived from your game.
+
+> Built with a lot of AI help: most of the code and scripts here and in the linked forks were written with
+> [Claude Code](https://claude.com/claude-code) and reviewed and play-tested by a human. Expect rough edges.
+
+## What you need
+
+- **The game**, as the **European PSN release NPEA00275**: its `.pkg` and the matching `.rap` licence file. The
+  disc version and other regions are not supported yet.
+- **A Linux x86-64 PC** to build on, with about 10 GB of free disk space (the game files take 4.3 GB).
+  - The desktop build has been tested on Arch-based CachyOS.
+  - The package names below for Debian/Ubuntu are a best guess and have not been tested.
+
+  | Distro | Install |
+  | --- | --- |
+  | Arch / CachyOS | `sudo pacman -S --needed git curl python clang cmake ninja sdl2-compat vulkan-icd-loader glslang spirv-tools binutils` |
+  | Debian / Ubuntu (untested) | `sudo apt install git curl python3-venv clang cmake ninja-build libsdl2-dev libvulkan-dev glslang-dev spirv-tools binutils` |
+
+- **For a Steam Deck build**, additionally Docker (or Podman with its `docker` shim) and about 6 GB more for the build
+  container. The build runs inside Valve's Steam Runtime SDK container, so the result runs on SteamOS without installing
+  anything there.
+
+## Build and play on a Linux PC
+
+```sh
+git clone https://github.com/kannibalk1w1/TokyoJungle-Linux
+cd TokyoJungle-Linux
+./setup.sh                                   # fetches the pinned dependencies (no game files)
+./build.sh --pkg /path/to/game.pkg --rap /path/to/licence.rap
+./play.sh                                    # or: ./play.sh performance --fullscreen
+```
+
+When you pick Survival, the game shows a white screen with a START card: press START (Tab on the keyboard).
+
+`build.sh` takes a while the first time: about 4.3 GB is decrypted and around 40 MB of generated code is compiled. Run it
+again after updating and it reuses what is already done.
+
+| Preset (`play.sh <preset>`) | Render scale | Frame rate |
+| --- | --- | --- |
+| `quality` (default) | 3x (3840×2160) | steady 30 |
+| `balanced` | 2x (2560×1440) | steady 30 |
+| `performance` | 1x (1280×720) + FXAA | 60 |
+
+## Steam Deck
+
+The game is built on a PC and copied to the Deck.
+
+1. On the PC: `./build.sh --deck --pkg /path/to/game.pkg --rap /path/to/licence.rap` (the `--pkg`/`--rap` are only needed
+   the first time).
+2. On the Deck, in Desktop Mode, open Konsole and enable SSH: `passwd` (set a password), then
+   `sudo systemctl enable --now sshd`. Find the Deck's address with `ip addr`.
+3. On the PC: `experiments/steamdeck/install-to-deck.sh deck@<deck-address>`. This copies the program and your game files
+   (about 4.3 GB the first time). It keeps saves and settings when updating.
+4. On the Deck, still in Desktop Mode with Steam running: `~/TokyoJungle/add-to-steam.sh`.
+5. Switch to Game Mode and start it from **Library > Non-Steam**.
+
+`add-to-steam.sh` adds two entries:
+- **Tokyo Jungle**: the quality preset, at 3x and a steady 30 fps.
+- **Tokyo Jungle (60 fps)**: the performance preset.
+
+To use another preset for an entry, set its Launch Options to `%command% balanced` (or `quality` / `performance`).
+Adding `ps3-buttons` keeps the PS3 button prompts. You can also put one preset word in `~/TokyoJungle/settings.txt`.
+
+Controls use Steam's default "Gamepad" layout for non-Steam games:
+
+| Deck | A | B | X | Y | LB/RB | LT/RT | View | Menu |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PS3 | ✕ | ○ | □ | △ | L1/R1 | L2/R2 | SELECT | START |
+
+The log of the last run is at `~/.local/share/tokyojungle/last-run.log`.
+
+## Keyboard (desktop)
+
+| Key | Button |
+| --- | --- |
+| Space / Z / Enter | ✕ |
+| F / X / Esc | ○ |
+| E / C | □ |
+| V / Q | △ |
+| Left Ctrl | L1 |
+| Left Shift | R1 |
+| 1 | L2 |
+| 3 | R2 |
+| G | L3 |
+| Caps Lock | R3 |
+| Tab / P | START |
+| Backspace | SELECT |
+| Arrow keys | D-pad |
+| WASD | left stick |
+| IJKL | right stick |
+
+Any SDL-supported game controller also works.
+
+## Known issues
+
+- Only the EU PSN release is supported.
+- The Controls screen (SELECT) still shows PlayStation buttons. The in-game prompts use Deck buttons.
+- On a desktop, 3x and 4x need a strong GPU. Use `balanced` or `performance` if the frame rate drops.
+- Survival is the tested mode. Expect bugs elsewhere.
+
+## How it fits together
+
+`setup.sh` fetches these, each at a pinned revision:
+
+| Path | What |
+| --- | --- |
+| `ps3recomp/` | [kannibalk1w1/ps3recomp](https://github.com/kannibalk1w1/ps3recomp) `tokyojungle-linux`: the runtime with the Linux port. The Vulkan presenter is in `vulkan-bridge/`. |
+| `tokyojungle/` | [kannibalk1w1/tokyojungle](https://github.com/kannibalk1w1/tokyojungle) `linux-native`: the game project (lifting scripts, hooks, build). |
+| `ps3recomp-upstream/` | [sp00nznet/ps3recomp](https://github.com/sp00nznet/ps3recomp) at `e85647a`: the Vulkan draw engine the bridge builds against, plus PKG/EDAT tools. |
+| `research/Vulkan-Headers/` | Khronos Vulkan headers. |
+| `research/resistance-recomp/` | erikomis/resistance-recomp, whose SELF decryption tool is used to prepare the input. |
+| `experiments/key_vault.*` | RPCS3's key-derivation reference (`rpcs3/Crypto/key_vault.*`), read during input preparation. |
+
+`build.sh` then works through four steps:
+1. **Prepare.** Decrypt your package into `game/`.
+2. **PPU.** Lift the PowerPC code (`tokyojungle/scripts/analyze.py`).
+3. **SPU.** Lift the 18 SPU programs (`experiments/spu/`). Each result is checked against
+   `evidence/model-fix-spu-generation-manifest.json`, which holds file hashes only.
+4. **Build.** Compile the result.
+
+[docs/TECHNICAL.md](docs/TECHNICAL.md) covers the build, renderer options, environment switches and diagnostics.
+
+Parts of this work are offered back upstream:
+- [ps3recomp#937](https://github.com/sp00nznet/ps3recomp/pull/937): SDL thread safety.
+- [ps3recomp#938](https://github.com/sp00nznet/ps3recomp/pull/938): Vulkan render scale, FXAA and GPU copies.
+- [tokyojungle#2](https://github.com/sp00nznet/tokyojungle/pull/2): the Linux game project.
+
+## Credits
+
+- [sp00nznet](https://github.com/sp00nznet): ps3recomp and the original Tokyo Jungle recompilation project.
+- The tokyojungle contributors, including LasVola's Survival-mode work.
+- erikomis (resistance-recomp), the RPCS3 project, Khronos.
+- *Tokyo Jungle* is © Sony Interactive Entertainment. This project is not affiliated with or endorsed by Sony.
+
+## Licence
+
+The scripts and tools in this repository are MIT licensed (see `LICENSE`). Fetched dependencies keep their own licences.

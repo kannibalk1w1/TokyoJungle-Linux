@@ -1,0 +1,14 @@
+# Fetched by setup.sh
+/ps3recomp/
+/tokyojungle/
+/ps3recomp-upstream/
+/research/
+/experiments/key_vault.h
+/experiments/key_vault.cpp
+/experiments/game-tools-venv/
+# Made from your game by build.sh: never commit or share these
+/game/
+/build/
+/experiments/spu/out/
+/experiments/spu/tools/fpscan
+__pycache__/

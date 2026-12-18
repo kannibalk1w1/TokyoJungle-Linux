@@ -1,0 +1,114 @@
+{
+  "eboot_sha256": "afd07ed514f7812029e7a12c3c9d843f9f5ddfb008558d7c02bdc3741c4a83f0",
+  "eboot_revision": "EU NPEA00275 01.00 (Downloads PKG, decrypted)",
+  "images": {
+    "socjob": {
+      "offset": 2897664,
+      "size": 64912,
+      "fingerprint": "0xF523F26F69764538",
+      "kind": "job_raw"
+    },
+    "socjob2": {
+      "offset": 3248640,
+      "size": 53408,
+      "fingerprint": "0xD58063CD2A0236B5",
+      "kind": "job_raw"
+    },
+    "socjob3": {
+      "offset": 3066752,
+      "size": 34704,
+      "fingerprint": "0xFDFFAAC1BCD5352E",
+      "kind": "job_raw"
+    },
+    "socjob4": {
+      "offset": 3171328,
+      "size": 9488,
+      "fingerprint": "0xABD49FC58F53F368",
+      "kind": "job_raw"
+    },
+    "socjob5": {
+      "offset": 2962688,
+      "size": 13840,
+      "fingerprint": "0x1B6BDAC375C5438D",
+      "kind": "job_raw"
+    },
+    "socjob6": {
+      "offset": 3101568,
+      "size": 19488,
+      "fingerprint": "0x80435D36E623FAA0",
+      "kind": "job_raw"
+    },
+    "socjob7": {
+      "offset": 2976640,
+      "size": 17424,
+      "fingerprint": "0x82D0BE145EC28AEE",
+      "kind": "job_raw"
+    },
+    "socjob8": {
+      "offset": 3121152,
+      "size": 24720,
+      "fingerprint": "0x49C1D6C47E80AF43",
+      "kind": "job_raw"
+    },
+    "socjob9": {
+      "offset": 2994176,
+      "size": 72464,
+      "fingerprint": "0x5DA195169669A5FF",
+      "kind": "job_raw"
+    },
+    "socjob10": {
+      "offset": 3227904,
+      "size": 20624,
+      "fingerprint": "0x9804ABA84566F431",
+      "kind": "job_raw"
+    },
+    "socjob11": {
+      "offset": 3145984,
+      "size": 25232,
+      "fingerprint": "0x48AF2BC79A72CB50",
+      "kind": "job_raw"
+    },
+    "socjob12": {
+      "offset": 3180928,
+      "size": 46928,
+      "fingerprint": "0xFE031AF67ED048DE",
+      "kind": "job_raw"
+    },
+    "socjob13": {
+      "offset": 2835968,
+      "size": 6352,
+      "fingerprint": "0x78FEA84E1C23BB5C",
+      "kind": "job_raw"
+    },
+    "task7000": {
+      "offset": 2846976,
+      "size": 10708,
+      "fingerprint": "0x5D51D353BBB628AC",
+      "kind": "task_elf"
+    },
+    "task9A00": {
+      "offset": 2857728,
+      "size": 33876,
+      "fingerprint": "0x8D485835BE6E8738",
+      "kind": "task_elf"
+    },
+    "animationjob16": {
+      "offset": 2746880,
+      "size": 40896,
+      "fingerprint": "0xD8945A0BA2D3D054",
+      "kind": "job_raw"
+    },
+    "geometryjob17": {
+      "offset": 2787840,
+      "size": 48032,
+      "fingerprint": "0xDD6F7BFDDFCF7894",
+      "kind": "job_raw"
+    },
+    "survivaljob18": {
+      "offset": 2842368,
+      "size": 4544,
+      "fingerprint": "0x463CEB5F46CA2F82",
+      "kind": "job_raw"
+    }
+  }
+}
