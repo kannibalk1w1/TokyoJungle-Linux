@@ -17,7 +17,9 @@ mkdir -p "$OUT"
 CMD=(); while [ $# -gt 0 ] && [ "$1" != -- ]; do CMD+=("$1"); shift; done; shift
 export TJ_PAD_CMD="$OUT/pad.cmd" PS3RECOMP_VK_DUMP="$OUT/frame.ppm" PS3RECOMP_VK_DUMP_EVERY=30 TJ_LOG="$OUT/run.log"
 rm -f "$TJ_PAD_CMD" "$PS3RECOMP_VK_DUMP"
-"${CMD[@]}" >>"$OUT/run.log" 2>&1 &
+# Own process group, so the stop below reaches the game and not only a wrapper
+# (run.sh with TJ_DECK_GPU_PIN=1 waits for the game, then restores the clock).
+setsid "${CMD[@]}" >>"$OUT/run.log" 2>&1 &
 PID=$!
 send() { echo "$1" > "$TJ_PAD_CMD.tmp" && mv "$TJ_PAD_CMD.tmp" "$TJ_PAD_CMD"; }
 for step in "$@"; do
@@ -31,5 +33,7 @@ for step in "$@"; do
     *) echo "unknown step $step" >&2 ;;
   esac
 done
-kill -INT $PID 2>/dev/null; sleep 3; kill -9 $PID 2>/dev/null; wait $PID 2>/dev/null
+kill -INT -- -$PID 2>/dev/null
+for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 $PID 2>/dev/null || break; sleep 1; done
+kill -9 -- -$PID 2>/dev/null; wait $PID 2>/dev/null
 exit 0

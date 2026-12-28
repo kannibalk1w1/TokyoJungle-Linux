@@ -204,7 +204,8 @@ Controls:
 - If the controls do nothing, set the shortcut's controller layout to "Gamepad".
 
 Settings go in the shortcut's Launch Options, before `%command%`, for example `TJ_DECK_SCALE=3 %command%`. Without a
-terminal, `run.sh` writes its log to `~/.local/share/tokyojungle/last-run.log`.
+terminal, `run.sh` writes its log to `~/.local/share/tokyojungle/last-run.log`. It keeps the four runs before that
+(`last-run.1.log` .. `last-run.4.log`) and turns on the per-second bridge report (`TJ_VKB_PERF=1`).
 
 ### Button prompts
 

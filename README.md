@@ -77,7 +77,8 @@ Controls use Steam's default "Gamepad" layout for non-Steam games:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PS3 | ✕ | ○ | □ | △ | L1/R1 | L2/R2 | SELECT | START |
 
-The log of the last run is at `~/.local/share/tokyojungle/last-run.log`.
+The log of the last run is at `~/.local/share/tokyojungle/last-run.log`. The four runs before it are kept as
+`last-run.1.log` (the newest) to `last-run.4.log`. Logs include a frame-rate line every two seconds.
 
 ## Keyboard (desktop)
 

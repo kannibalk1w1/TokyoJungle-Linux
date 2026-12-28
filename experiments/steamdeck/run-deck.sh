@@ -19,7 +19,8 @@
 # - fxaa is host FXAA on the GPU in place of the game's SPU MLAA, which halves
 #   the Deck's frame rate; above 1x the supersampling replaces it.
 # Layout: ~/TokyoJungle/{run.sh, bin/tokyojungle, game/{assets,input}}
-# Without a terminal (Steam) the log goes to ~/.local/share/tokyojungle/last-run.log.
+# Without a terminal (Steam) the log goes to ~/.local/share/tokyojungle/last-run.log
+# (older runs: last-run.1.log .. last-run.4.log), with fps lines (TJ_VKB_PERF=1).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PRESET=""; PS3_BUTTONS=0
@@ -49,7 +50,14 @@ export PS3RECOMP_VKB_POLICY=development-gpu-depth TJ_AUTO_START=1
 export VK_DRAW_BATCH=1
 case "${TJ_DECK_PROMPTS:-deck}" in deck) export TJ_PROMPTS=deck ;; ps3) ;;
   *) echo "TJ_DECK_PROMPTS must be deck or ps3" >&2; exit 2 ;; esac
-[ -z "${TJ_LOG:-}" ] && [ ! -t 1 ] && TJ_LOG="$DATA/last-run.log"
+if [ -z "${TJ_LOG:-}" ] && [ ! -t 1 ]; then
+  # Keep the last five runs (last-run.log is the newest, last-run.4.log the oldest),
+  # with the fps report on, so a session that went wrong can still be read later.
+  TJ_LOG="$DATA/last-run.log"
+  for i in 3 2 1; do [ -f "$DATA/last-run.$i.log" ] && mv -f "$DATA/last-run.$i.log" "$DATA/last-run.$((i+1)).log"; done
+  [ -f "$TJ_LOG" ] && mv -f "$TJ_LOG" "$DATA/last-run.1.log"
+  : "${TJ_VKB_PERF:=1}"; export TJ_VKB_PERF
+fi
 case "${TJ_DECK_FPS:-30}" in 30) export TJ_FLIP_HOLD30=1 ;; 60) export TJ_FLIP_PROMOTE=1 TJ_FLIP30_LIMIT=9 ;;
   *) echo "TJ_DECK_FPS must be 30 or 60" >&2; exit 2 ;; esac
 SCALE="${TJ_DECK_SCALE:-1}"
