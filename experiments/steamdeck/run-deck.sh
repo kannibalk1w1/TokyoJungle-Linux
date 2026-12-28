@@ -48,6 +48,10 @@ export PS3_VFS_ROOT="$GAME/assets" PS3_SAVEDATA_ROOT="$DATA/savedata"
 export TJ_RENDERER=vulkan PS3RECOMP_VK_WINDOW=${PS3RECOMP_VK_WINDOW-1} PS3RECOMP_SPIRV_CACHE="$CACHE/spirv"
 export PS3RECOMP_VKB_POLICY=development-gpu-depth TJ_AUTO_START=1
 export VK_DRAW_BATCH=1
+# Hand draw batches to the GPU early and do not wait for it at texture-read
+# releases (0 = off).
+export PS3RECOMP_VK_KICK="${PS3RECOMP_VK_KICK:-1}"
+export PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE="${PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE:-1}"
 case "${TJ_DECK_PROMPTS:-deck}" in deck) export TJ_PROMPTS=deck ;; ps3) ;;
   *) echo "TJ_DECK_PROMPTS must be deck or ps3" >&2; exit 2 ;; esac
 if [ -z "${TJ_LOG:-}" ] && [ ! -t 1 ]; then

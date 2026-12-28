@@ -90,6 +90,14 @@ def parse_registry(path):
     regs = re.findall(
         r"spu_workload_register_img\(\s*TJ_(\w+)_FP\s*,\s*(tj_(\w+?)spu_func_([0-9A-F]{8}))\s*,\s*(\d+)\s*,\s*\"(\w+)\"",
         text, re.S)
+    # Jobs that may run fused: TJ_REGISTER_JOB(name, TJ_NAME_FP, image), entry 0.
+    regs += [(macro, f"tj_{name}spu_func_00000000", name, "00000000", image_id, name)
+             for name, macro, image_id in re.findall(
+                 r"^\s*TJ_REGISTER_JOB\(\s*(\w+)\s*,\s*TJ_(\w+)_FP\s*,\s*(\d+)\s*\)", text, re.M)]
+    # Every fingerprint must be registered, or the build would miss an image.
+    unread = set(fps) - {r[0].lower() for r in regs}
+    if unread:
+        raise SystemExit(f"{path}: no registration understood for {sorted(unread)}")
     out = []
     for macro, entry_sym, prefix_name, entry_hex, image_id, name in regs:
         assert prefix_name == name, (prefix_name, name)

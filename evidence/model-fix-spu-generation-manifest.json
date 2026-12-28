@@ -33,7 +33,7 @@
   },
   "registry": {
    "path": "tokyojungle/src/gen/spu_workloads.c",
-   "sha256": "076c3585d14a18e6eb431f29216423e4ae65d488b8a296c8daa22b968cf0cefd"
+   "sha256": "3790337dd546cbafdea4fb52eb4aab246a732a396074926404a2852ac05973b7"
   }
  },
  "backports": [
