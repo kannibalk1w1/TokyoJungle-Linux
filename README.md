@@ -66,6 +66,8 @@ again after updating and it reuses what is already done.
 | `balanced` | 2x (2560×1440) | 30 |
 | `quality` | 3x (3840×2160) | 30 (Deck: about 23 in heavy scenes) |
 
+On a screen of 1080p or more, text and icons are drawn at the screen's sharpness in every preset.
+
 ## Steam Deck
 
 The game is built on a PC and copied to the Deck.

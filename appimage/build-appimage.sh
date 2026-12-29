@@ -45,7 +45,7 @@ find "$D" -name __pycache__ -prune -exec rm -rf {} +
 ! grep -rlF "$R" "$D" || { echo "local paths left in the package" >&2; exit 1; }
 cp "$HERE/AppRun" "$HERE/prepare.py" "$HERE/recomplauncher.json" "$HERE/THIRD-PARTY.txt" "$D/"
 cp "$HERE/tokyojungle.desktop" "$HERE/tokyojungle.svg" "$D/"; ln -sf tokyojungle.svg "$D/.DirIcon"
-cp "$R/experiments/steamdeck/run-deck.sh" "$D/run.sh"
+cp "$R/experiments/steamdeck/run-deck.sh" "$D/run.sh"; cp -r "$HERE/../mod-examples" "$D/"
 echo "$VERSION" > "$D/version"
 touch "$D/tree/experiments/spu/tools/fpscan"; chmod +x "$D/AppRun"
 echo "== AppImage"

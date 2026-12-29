@@ -12,6 +12,8 @@ APP="$(dirname "$(readlink -f "$0")")"
 TJ_HOME="${RECOMPLAUNCHER_DATA:-${TJ_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/tokyojungle}}"
 export TJ_HOME
 mkdir -p "$TJ_HOME/dlc" "$TJ_HOME/mods" || exit 1
+# Off because of the "_"; copy one up into mods/ to use it.
+[ -e "$TJ_HOME/mods/_examples" ] || cp -r "$APP/mod-examples" "$TJ_HOME/mods/_examples"
 case "${1:-}" in
   --prepare) shift; exec "$APP/python/bin/python3" -I -B "$APP/prepare.py" "$@" ;;
   -h|--help) sed -n '2,10s/^# \{0,1\}//p' "$APP/AppRun"; exit 0 ;;

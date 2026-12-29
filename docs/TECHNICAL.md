@@ -96,7 +96,16 @@ The work is split across three patches.
 - Viewport, scissor and framebuffer are scaled.
 - Read-backs to guest memory are filtered down; guest writes are replicated up.
 - A fragment program's WPOS is divided back to guest pixels.
-- Frames go to a display image at the scaled size, and FXAA runs on that image.
+- Frames go to a display image at the scaled size.
+- The UI has a layer of its own (`upstream-ui-layer.patch`). The game draws a frame's world and effects first, then the
+  UI: blended, with no depth test. The first such draw into a target that gets shown starts the layer: FXAA runs over the
+  world only, the result is scaled up to the layer, and the UI is drawn there. Anything else that touches the target gets
+  the layer copied back first.
+  - The layer's scale follows the window: 1x up to 1600x900, 2x at 1080p and 1440p, 3x at 4K
+    (`PS3RECOMP_VK_UI_SCALE=0..4`, 0 turns it off). `PS3RECOMP_VK_UI_MAX` limits it; `run.sh` sets 2 on a Deck.
+  - On a larger layer, text and icons are sampled from copies of twice the size with clean edges, made on the GPU the
+    first time a picture is used (`PS3RECOMP_VK_UI_SHARPEN=0` turns them off; at most 256 MB).
+  - `PS3RECOMP_VK_UI_STATS=1` logs what the layer does.
 
 `upstream-scale-box.patch` averages each S×S block of the display image into a 720p copy:
 - The frame dump and read-back use that copy.

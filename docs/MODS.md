@@ -4,6 +4,7 @@ A mod is a folder in `mods/` (on the Deck `~/TokyoJungle/mods/`, with the AppIma
 It can hold a recipe, `mod.txt`, or changed game files, or both. The game's own files are never changed.
 
 Try one: copy a folder from [`mod-examples/`](../mod-examples) into `mods/` and start the game.
+The AppImage puts them in `mods/_examples`.
 
 | Example | What it does | Scores count? |
 | --- | --- | --- |
