@@ -9,13 +9,13 @@
 #   m:<x>:<y>[:ms]    left stick, x/y in -1..1
 #   s:<name>          save the current frame as <out-dir>/<name>.ppm
 # The game gets TJ_PAD_CMD (cellPad's remote input file) and
-# PS3RECOMP_VK_DUMP / PS3RECOMP_VK_DUMP_EVERY=30 (a frame every 30 flips).
+# PS3RECOMP_VK_DUMP / PS3RECOMP_VK_DUMP_EVERY=${DUMP_EVERY:-30} (a frame every 30 flips).
 # The log is <out-dir>/run.log. The game is stopped after the last step.
 set -uo pipefail
 OUT="$1"; shift
 mkdir -p "$OUT"
 CMD=(); while [ $# -gt 0 ] && [ "$1" != -- ]; do CMD+=("$1"); shift; done; shift
-export TJ_PAD_CMD="$OUT/pad.cmd" PS3RECOMP_VK_DUMP="$OUT/frame.ppm" PS3RECOMP_VK_DUMP_EVERY=30 TJ_LOG="$OUT/run.log"
+export TJ_PAD_CMD="$OUT/pad.cmd" PS3RECOMP_VK_DUMP="$OUT/frame.ppm" PS3RECOMP_VK_DUMP_EVERY=${DUMP_EVERY:-30} TJ_LOG="$OUT/run.log"
 rm -f "$TJ_PAD_CMD" "$PS3RECOMP_VK_DUMP"
 # Own process group, so the stop below reaches the game and not only a wrapper
 # (run.sh with TJ_DECK_GPU_PIN=1 waits for the game, then restores the clock).

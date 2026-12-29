@@ -42,10 +42,13 @@ mkdir -p tokyojungle/input
 cmp -s "$GAME/input/EBOOT.ELF" tokyojungle/input/EBOOT.ELF || cp "$GAME/input/EBOOT.ELF" tokyojungle/input/EBOOT.ELF
 
 step "2/4 recompile PPU code"
-if [ -f tokyojungle/generated/ppu_recomp.h ] && [ tokyojungle/generated/ppu_recomp.h -nt tokyojungle/input/EBOOT.ELF ]; then
+# Generated again when the game file or the recompiler's PPU scripts changed.
+PPU_SUM="$(cat tokyojungle/input/EBOOT.ELF ps3recomp/tools/*.py tokyojungle/scripts/*.py | sha256sum | cut -d' ' -f1)"
+if [ -f tokyojungle/generated/ppu_recomp.h ] && [ "$(cat tokyojungle/generated/.ppu-sum 2>/dev/null)" = "$PPU_SUM" ]; then
   echo "already generated"
 else
   (cd tokyojungle && "$PY" scripts/analyze.py --jobs 1)
+  echo "$PPU_SUM" > tokyojungle/generated/.ppu-sum
 fi
 
 step "3/4 recompile SPU programs"

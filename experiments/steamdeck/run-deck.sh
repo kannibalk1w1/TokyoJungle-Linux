@@ -52,6 +52,10 @@ export VK_DRAW_BATCH=1
 # releases (0 = off).
 export PS3RECOMP_VK_KICK="${PS3RECOMP_VK_KICK:-1}"
 export PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE="${PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE:-1}"
+# Clear only what the last SPU job used of its local store; keep the job threads,
+# and poll briefly for the next job or its end before sleeping (0 = off each).
+export TJ_SPU_CTX_REUSE="${TJ_SPU_CTX_REUSE:-1}" TJ_JC_POOL="${TJ_JC_POOL:-1}"
+export TJ_JC_POOL_SPIN_US="${TJ_JC_POOL_SPIN_US:-500}" TJ_EF_SPIN_US="${TJ_EF_SPIN_US:-1000}"
 case "${TJ_DECK_PROMPTS:-deck}" in deck) export TJ_PROMPTS=deck ;; ps3) ;;
   *) echo "TJ_DECK_PROMPTS must be deck or ps3" >&2; exit 2 ;; esac
 if [ -z "${TJ_LOG:-}" ] && [ ! -t 1 ]; then
