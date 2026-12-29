@@ -13,6 +13,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 VERSION="${1:?usage: build-appimage.sh <version>}"
 W="$R/build/appimage"; D="$W/AppDir"; C="$W/downloads"
 [ -f "$R/build/steamrt/compile_commands.json" ] || { echo "run ./build.sh --deck first" >&2; exit 1; }
+echo "== ready-made objects, as version $VERSION"
+TJ_VERSION="$VERSION" "$R/experiments/steamdeck/build-steamrt.sh" "$(nproc)" | tail -2
 rm -rf "$D"; mkdir -p "$D" "$C"
 get() { # file url sha256
   [ -f "$C/$1" ] && echo "$3  $C/$1" | sha256sum -c --quiet 2>/dev/null || { curl -fsSL "$2" -o "$C/$1"; echo "$3  $C/$1" | sha256sum -c --quiet; }; }
@@ -48,6 +50,7 @@ cp "$HERE/tokyojungle.desktop" "$HERE/tokyojungle.svg" "$D/"; ln -sf tokyojungle
 cp "$R/experiments/steamdeck/run-deck.sh" "$D/run.sh"; cp -r "$HERE/../mod-examples" "$D/"
 echo "$VERSION" > "$D/version"
 touch "$D/tree/experiments/spu/tools/fpscan"; chmod +x "$D/AppRun"
+grep -aqF "$VERSION" "$D/prebuilt/prebuilt.o" || { echo "the objects are not version $VERSION" >&2; exit 1; }
 echo "== AppImage"
 docker run --rm -v "$W:/w" debian:12-slim bash -c 'apt-get -qq update && apt-get -qq install -y squashfs-tools >/dev/null 2>&1
   mksquashfs /w/AppDir /w/fs -root-owned -noappend -comp zstd -Xcompression-level 19 -quiet -no-progress && chown '"$(id -u):$(id -g)"' /w/fs'
