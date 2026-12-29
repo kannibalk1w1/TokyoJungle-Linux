@@ -105,6 +105,11 @@ The work is split across three patches.
     (`PS3RECOMP_VK_UI_SCALE=0..4`, 0 turns it off). `PS3RECOMP_VK_UI_MAX` limits it; `run.sh` sets 2 on a Deck.
   - On a larger layer, text and icons are sampled from copies of twice the size with clean edges, made on the GPU the
     first time a picture is used (`PS3RECOMP_VK_UI_SHARPEN=0` turns them off; at most 256 MB).
+  - **FSR 1** (`PS3RECOMP_VK_FSR=1`, menu): the world goes up to a finer UI layer with AMD's EASU and RCAS instead of plain
+    scaling. About 8 fps on a Steam Deck driving a 1440p layer; off by default.
+  - **Fill the screen** (`PS3RECOMP_VK_WIDE=1`, menu): the layer takes the window's shape (4:3 to 32:9), the 1280x720 world is
+    stretched over it, and the game's camera (`tokyojungle/src/tj_camera.cpp`) shows that much more, so nothing looks fat. The
+    UI stays 16:9 in the middle; menus, the map and Dress Up keep their bars. A higher render scale helps on ultrawide.
   - `PS3RECOMP_VK_UI_STATS=1` logs what the layer does.
 
 `upstream-scale-box.patch` averages each S×S block of the display image into a 720p copy:

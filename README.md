@@ -122,7 +122,8 @@ Any SDL-supported game controller also works.
 Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The game gets no input while the menu is open.
 
 - **Graphics**: change the profile, render scale (1x to 4x), frame rate (30 or 60) and FXAA while playing, or show the
-  frame rate.
+  frame rate. **Fill the screen** removes the black bars on a screen that is not 16:9 (Steam Deck, ultrawide) by showing more
+  of the city; menus stay 16:9. **Sharper upscaling (FSR)** helps a low render scale on a 1080p or larger screen.
 - **Cheats**: full life, never hungry, endless stamina, food never runs out, strong, super bite, stealth and jump height.
   Full life, never hungry and jump height are tested; the others have not been confirmed in play yet.
 - **Developer**: the game's own performance bar and collision boxes, and a few display switches.
@@ -184,6 +185,8 @@ Put `_` in front of a mod's name to turn it off. How to make your own: [docs/MOD
 Parts of this work are offered back upstream:
 - [ps3recomp#937](https://github.com/sp00nznet/ps3recomp/pull/937): SDL thread safety.
 - [ps3recomp#938](https://github.com/sp00nznet/ps3recomp/pull/938): Vulkan render scale, FXAA and GPU copies.
+- [ps3recomp#975](https://github.com/sp00nznet/ps3recomp/pull/975) and
+  [ps3recomp#976](https://github.com/sp00nznet/ps3recomp/pull/976): faster `vperm`, and a hook for trophy pop-ups.
 - [tokyojungle#2](https://github.com/sp00nznet/tokyojungle/pull/2): the Linux game project.
 
 ## Credits
@@ -195,4 +198,5 @@ Parts of this work are offered back upstream:
 
 ## Licence
 
-The scripts and tools in this repository are MIT licensed (see `LICENSE`). Fetched dependencies keep their own licences.
+The scripts and tools in this repository are MIT licensed (see `LICENSE`). Fetched dependencies keep their own licences;
+FSR 1 is © Advanced Micro Devices, MIT licensed.
