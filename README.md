@@ -5,8 +5,9 @@ translated to C/C++ and compiled for x86-64, then run on a reimplementation of t
 ([ps3recomp](https://github.com/sp00nznet/ps3recomp)) with a Vulkan renderer. It is not an emulator.
 
 - Plays Survival mode on Linux desktops and on the Steam Deck (Game Mode, controller, Deck A/B/X/Y button prompts).
-- Renders at 1x to 4x the PS3 resolution. On the Deck: 30 fps at 3x, or up to 60 fps at 1x (Survival averages
-  about 50-60, lowest with many animals on screen).
+- Renders at 1x to 4x the PS3 resolution. On the Deck: 30 fps at 3x, or 60 fps at 1x (59.9 on average in a heavy
+  Survival scene).
+- Has an in-game menu for graphics settings and cheats (L3 + R3, or F1).
 - This repository holds only scripts and tooling. **It contains no game code or data.** You build from your own copy of
   the game, and the result is for you alone: never share `game/`, `build/` or the Deck package, because they contain
   code and data derived from your game.
@@ -102,6 +103,18 @@ The log of the last run is at `~/.local/share/tokyojungle/last-run.log`. The fou
 | IJKL | right stick |
 
 Any SDL-supported game controller also works.
+
+## In-game menu
+
+Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The game gets no input while the menu is open.
+
+- **Graphics**: change the profile, render scale (1x to 4x), frame rate (30 or 60) and FXAA while playing, or show the
+  frame rate.
+- **Cheats**: full life, never hungry, endless stamina, food never runs out, strong, super bite, stealth and jump height.
+- **Developer**: the game's own performance bar and collision boxes, and a few display switches.
+
+Settings last until you quit. The game still saves and records scores with cheats on, so keep a copy of
+`~/.local/share/tokyojungle/savedata` if you care about your records. `TJ_MENU=0` turns the menu off.
 
 ## Known issues
 
