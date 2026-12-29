@@ -111,6 +111,7 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 - **Graphics**: change the profile, render scale (1x to 4x), frame rate (30 or 60) and FXAA while playing, or show the
   frame rate.
 - **Cheats**: full life, never hungry, endless stamina, food never runs out, strong, super bite, stealth and jump height.
+  Full life, never hungry and jump height are tested; the others have not been confirmed in play yet.
 - **Developer**: the game's own performance bar and collision boxes, and a few display switches.
 
 Settings last until you quit. The game still saves and records scores with cheats on, so keep a copy of
