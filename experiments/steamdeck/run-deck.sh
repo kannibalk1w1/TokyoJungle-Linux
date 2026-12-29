@@ -53,8 +53,11 @@ export VK_DRAW_BATCH=1
 # Hand draw batches to the GPU early and do not wait for it at texture-read
 # releases (0 = off).
 export PS3RECOMP_VK_KICK="${PS3RECOMP_VK_KICK:-1}"
-# The UI follows the screen's sharpness; on a Deck with a 4K TV 3x costs frames, so at most 2x there.
-grep -qs Valve /sys/class/dmi/id/board_vendor && export PS3RECOMP_VK_UI_MAX="${PS3RECOMP_VK_UI_MAX:-2}"
+# On a Deck: the UI follows the screen's sharpness, but at most 2x (3x on a 4K TV costs frames), and play fills
+# the 16:10 screen instead of leaving black bars ("Fill the screen" in the menu; a saved choice there wins).
+if grep -qs Valve /sys/class/dmi/id/board_vendor; then
+  export PS3RECOMP_VK_UI_MAX="${PS3RECOMP_VK_UI_MAX:-2}" PS3RECOMP_VK_WIDE="${PS3RECOMP_VK_WIDE:-1}"
+fi
 export PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE="${PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE:-1}"
 # Clear only what the last SPU job used of its local store; keep the job threads,
 # and poll briefly for the next job or its end before sleeping (0 = off each).

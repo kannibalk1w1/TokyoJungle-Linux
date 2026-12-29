@@ -123,7 +123,7 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 
 - **Graphics**: change the profile, render scale (1x to 4x), frame rate (30 or 60) and FXAA while playing, or show the
   frame rate. **Fill the screen** removes the black bars on a screen that is not 16:9 (Steam Deck, ultrawide) by showing more
-  of the city; menus stay 16:9. **Sharper upscaling (FSR)** helps a low render scale on a 1080p or larger screen.
+  of the city; menus stay 16:9. It is on by default on a Steam Deck. **Sharper upscaling (FSR)** helps a low render scale on a 1080p or larger screen.
 - **Cheats**: full life, never hungry, endless stamina, food never runs out, strong, super bite, stealth and jump height.
   Full life, never hungry and jump height are tested; the others have not been confirmed in play yet.
 - **Developer**: the game's own performance bar and collision boxes, and a few display switches.

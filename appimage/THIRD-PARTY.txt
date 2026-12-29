@@ -9,8 +9,31 @@ Tools and libraries in this AppImage, each under its own licence:
   Recomp Achievements library, with rcheevos and cJSON (MIT)    https://github.com/elripalda/RecompAchievements
   SDL 2/3 (zlib), glslang and SPIRV-Tools (BSD/Apache-2.0), libstdc++ (GPLv3 with the runtime exception)
   AppImage type 2 runtime (MIT)
+  AMD FidelityFX Super Resolution 1 (MIT), licence text at the end
 
 Downloaded when you build the game, not included, as they hold console keys: two files of RPCS3 (GPL-2.0),
 two of ps3recomp, one of the ps3recomp fork and one of resistance-recomp.
 
 No part of the game is included. It is built on your machine from your own copy.
+
+---- AMD FidelityFX Super Resolution 1 ----
+
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

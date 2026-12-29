@@ -110,6 +110,7 @@ The work is split across three patches.
   - **Fill the screen** (`PS3RECOMP_VK_WIDE=1`, menu): the layer takes the window's shape (4:3 to 32:9), the 1280x720 world is
     stretched over it, and the game's camera (`tokyojungle/src/tj_camera.cpp`) shows that much more, so nothing looks fat. The
     UI stays 16:9 in the middle; menus, the map and Dress Up keep their bars. A higher render scale helps on ultrawide.
+    `run.sh` turns it on on a Deck (`PS3RECOMP_VK_WIDE=0` or the menu turns it off).
   - `PS3RECOMP_VK_UI_STATS=1` logs what the layer does.
 
 `upstream-scale-box.patch` averages each S×S block of the display image into a 720p copy:
