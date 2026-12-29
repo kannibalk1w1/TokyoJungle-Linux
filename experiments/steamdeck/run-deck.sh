@@ -57,6 +57,8 @@ export PS3RECOMP_VK_KICK="${PS3RECOMP_VK_KICK:-1}"
 # the 16:10 screen instead of leaving black bars ("Fill the screen" in the menu; a saved choice there wins).
 if grep -qs Valve /sys/class/dmi/id/board_vendor; then
   export PS3RECOMP_VK_UI_MAX="${PS3RECOMP_VK_UI_MAX:-2}" PS3RECOMP_VK_WIDE="${PS3RECOMP_VK_WIDE:-1}"
+  # The game's sentences are one pixel wide here: even out and thicken their strokes (0 = as on the PS3).
+  export TJ_TEXT_BOOST="${TJ_TEXT_BOOST:-60}"
 fi
 # In Steam's Game Mode ask for the whole screen: a 1280x720 window gets its black bars from Steam itself there.
 if [ "${XDG_CURRENT_DESKTOP:-}" = gamescope ] || [ -n "${GAMESCOPE_WAYLAND_DISPLAY:-}" ]; then
