@@ -115,6 +115,11 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 Settings last until you quit. The game still saves and records scores with cheats on, so keep a copy of
 `~/.local/share/tokyojungle/savedata` if you care about your records. `TJ_MENU=0` turns the menu off.
 
+## DLC (untested)
+
+`./add-dlc.sh <folder>` installs your own DLC: the EU `.pkg` files with their `.rap` licences. Other regions do not work.
+On the Deck, run `install-to-deck.sh` again afterwards. This has not been tried with real DLC files yet.
+
 ## Known issues
 
 - Only the EU PSN release is supported.
