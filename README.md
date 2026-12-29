@@ -6,7 +6,7 @@ translated to C/C++ and compiled for x86-64, then run on a reimplementation of t
 
 - Plays Survival mode on Linux desktops and on the Steam Deck (Game Mode, controller, Deck A/B/X/Y button prompts).
 - Renders at 1x to 4x the PS3 resolution. On the Deck: 30 fps at 3x, or up to 60 fps at 1x (Survival averages
-  about 53-59, lowest with many animals on screen).
+  about 50-60, lowest with many animals on screen).
 - This repository holds only scripts and tooling. **It contains no game code or data.** You build from your own copy of
   the game, and the result is for you alone: never share `game/`, `build/` or the Deck package, because they contain
   code and data derived from your game.
