@@ -17,5 +17,6 @@ case "${1:-}" in
   performance) shift ;;
   -h|--help) sed -n 2,11p "$0"; exit 0 ;;
 esac
+mkdir -p "$R/mods"; export PS3_MODS_ROOT="$R/mods"
 exec python3 "$R/tokyojungle/scripts/run_linux.py" --prepared "$R/game" --build-dir "$R/build/linux" \
   --profile development --disable-mlaa --render-scale "$SCALE" --fps "$FPS" "$@"

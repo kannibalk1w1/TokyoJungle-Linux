@@ -112,13 +112,26 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
   Full life, never hungry and jump height are tested; the others have not been confirmed in play yet.
 - **Developer**: the game's own performance bar and collision boxes, and a few display switches.
 
-Settings last until you quit. The game still saves and records scores with cheats on, so keep a copy of
+- **Trophies**: the game's 13 trophies, with the date you got each one. A pop-up shows when you unlock one.
+
+Graphics settings are saved, and used again whenever you start with the same preset. Cheats are off at every start.
+The game still saves and records scores with cheats on, so keep a copy of
 `~/.local/share/tokyojungle/savedata` if you care about your records. `TJ_MENU=0` turns the menu off.
 
 ## DLC (untested)
 
-`./add-dlc.sh <folder>` installs your own DLC: the EU `.pkg` files with their `.rap` licences. Other regions do not work.
+`./add-dlc.sh <folder>` installs your own DLC: the `.pkg` files with their `.rap` licences, European or North American.
 On the Deck, run `install-to-deck.sh` again afterwards. This has not been tried with real DLC files yet.
+
+## Mods
+
+Put each mod in its own folder inside `mods/` (on the Deck, `~/TokyoJungle/mods/`), laid out like the game's `USRDIR`:
+
+    mods/blue-pomeranian/data/edge/em_pome1.tex
+
+The game reads those files in place of its own, which are never changed. If two mods have the same file, the one later in
+the alphabet wins. Put `_` in front of a mod's name to turn it off. Replacing textures works; replacing one animal's
+model with another's has not worked yet.
 
 ## Known issues
 

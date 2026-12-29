@@ -8,6 +8,7 @@
 /experiments/game-tools-venv/
 # Made from your game by build.sh: never commit or share these
 /game/
+/mods/
 /build/
 /experiments/spu/out/
 /experiments/spu/tools/fpscan

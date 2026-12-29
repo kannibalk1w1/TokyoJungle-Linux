@@ -24,5 +24,6 @@ if command -v rsync >/dev/null && ssh "$HOST" 'command -v rsync' >/dev/null; the
 else
   scp -qr "$R/game/input" "$R/game/assets" "$HOST:TokyoJungle/game/"
 fi
+[ -d "$R/mods" ] && scp -qr "$R/mods" "$HOST:TokyoJungle/"
 echo
 echo "Installed. On the Deck, in Desktop Mode with Steam running: ~/TokyoJungle/add-to-steam.sh"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install your own Tokyo Jungle DLC (EU release, NPEA00275) after ./build.sh.
+# Install your own Tokyo Jungle DLC (European or North American) after ./build.sh.
 #
 #   ./add-dlc.sh <folder with the .pkg and .rap files>
 #

@@ -18,7 +18,7 @@
 #   mode (no switching), 60 keeps the 60 mode unless nine frames in a row miss.
 # - fxaa is host FXAA on the GPU in place of the game's SPU MLAA, which halves
 #   the Deck's frame rate; above 1x the supersampling replaces it.
-# Layout: ~/TokyoJungle/{run.sh, bin/tokyojungle, game/{assets,input}}
+# Layout: ~/TokyoJungle/{run.sh, bin/tokyojungle, game/{assets,input}, mods/<mod>/data/...}
 # Without a terminal (Steam) the log goes to ~/.local/share/tokyojungle/last-run.log
 # (older runs: last-run.1.log .. last-run.4.log), with fps lines (TJ_VKB_PERF=1).
 set -euo pipefail
@@ -43,8 +43,8 @@ echo "Tokyo Jungle: ${PRESET} (scale ${TJ_DECK_SCALE}x, ${TJ_DECK_FPS} fps, prom
 GAME="$HERE/game"; BIN="$HERE/bin/tokyojungle"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/tokyojungle"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/tokyojungle"
-mkdir -p "$DATA/savedata" "$CACHE/spirv"
-export PS3_VFS_ROOT="$GAME/assets" PS3_SAVEDATA_ROOT="$DATA/savedata"
+mkdir -p "$DATA/savedata" "$CACHE/spirv" "$HERE/mods"
+export PS3_VFS_ROOT="$GAME/assets" PS3_SAVEDATA_ROOT="$DATA/savedata" PS3_MODS_ROOT="$HERE/mods"
 export TJ_RENDERER=vulkan PS3RECOMP_VK_WINDOW=${PS3RECOMP_VK_WINDOW-1} PS3RECOMP_SPIRV_CACHE="$CACHE/spirv"
 export PS3RECOMP_VKB_POLICY=development-gpu-depth TJ_AUTO_START=1
 export VK_DRAW_BATCH=1
