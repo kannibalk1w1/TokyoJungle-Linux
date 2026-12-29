@@ -3,10 +3,10 @@
 #
 #   run.sh [preset] [ps3-buttons]
 #
-# Presets (or put one in ~/TokyoJungle/settings.txt, e.g. "performance"):
-#   quality      3x render scale, steady 30 fps (default)
-#   balanced     2x render scale, steady 30 fps
-#   performance  1x, 60 fps (FXAA)
+# Presets (or put one in ~/TokyoJungle/settings.txt, e.g. "quality"):
+#   performance  1x, 60 fps, FXAA (default)
+#   balanced     2x render scale, 30 fps
+#   quality      3x render scale, 30 fps (lower in heavy scenes)
 # ps3-buttons    keep the PS3 button prompts (default: Deck A/B/X/Y)
 # From Steam, words go in Launch Options after %command%, e.g. "%command% balanced".
 #
@@ -33,13 +33,13 @@ for w in "${WORDS[@]}"; do
     *) echo "unknown option '$w' (presets: quality, balanced, performance; ps3-buttons)" >&2 ;;
   esac
 done
-case "${PRESET:-quality}" in
+case "${PRESET:=performance}" in
   quality)     : "${TJ_DECK_SCALE:=3}" "${TJ_DECK_FPS:=30}" ;;
   balanced)    : "${TJ_DECK_SCALE:=2}" "${TJ_DECK_FPS:=30}" ;;
   performance) : "${TJ_DECK_SCALE:=1}" "${TJ_DECK_FPS:=60}" ;;
 esac
 [ "$PS3_BUTTONS" = 1 ] && : "${TJ_DECK_PROMPTS:=ps3}"
-echo "Tokyo Jungle: ${PRESET:-quality} (scale ${TJ_DECK_SCALE}x, ${TJ_DECK_FPS} fps, prompts ${TJ_DECK_PROMPTS:-deck})" >&2
+echo "Tokyo Jungle: ${PRESET} (scale ${TJ_DECK_SCALE}x, ${TJ_DECK_FPS} fps, prompts ${TJ_DECK_PROMPTS:-deck})" >&2
 GAME="$HERE/game"; BIN="$HERE/bin/tokyojungle"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/tokyojungle"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/tokyojungle"

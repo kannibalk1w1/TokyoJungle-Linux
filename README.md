@@ -39,7 +39,7 @@ git clone https://github.com/kannibalk1w1/TokyoJungle-Linux
 cd TokyoJungle-Linux
 ./setup.sh                                   # fetches the pinned dependencies (no game files)
 ./build.sh --pkg /path/to/game.pkg --rap /path/to/licence.rap
-./play.sh                                    # or: ./play.sh performance --fullscreen
+./play.sh                                    # or: ./play.sh quality --fullscreen
 ```
 
 When you pick Survival, the game shows a white screen with a START card: press START (Tab on the keyboard).
@@ -49,9 +49,9 @@ again after updating and it reuses what is already done.
 
 | Preset (`play.sh <preset>`) | Render scale | Frame rate |
 | --- | --- | --- |
-| `quality` (default) | 3x (3840×2160) | 30 (Deck: about 23 in heavy scenes) |
-| `balanced` | 2x (2560×1440) | steady 30 |
-| `performance` | 1x (1280×720) + FXAA | 60 |
+| `performance` (default) | 1x (1280×720) + FXAA | 60 |
+| `balanced` | 2x (2560×1440) | 30 |
+| `quality` | 3x (3840×2160) | 30 (Deck: about 23 in heavy scenes) |
 
 ## Steam Deck
 
@@ -66,11 +66,9 @@ The game is built on a PC and copied to the Deck.
 4. On the Deck, still in Desktop Mode with Steam running: `~/TokyoJungle/add-to-steam.sh`.
 5. Switch to Game Mode and start it from **Library > Non-Steam**.
 
-`add-to-steam.sh` adds two entries:
-- **Tokyo Jungle**: the quality preset, at 3x and up to 30 fps.
-- **Tokyo Jungle (60 fps)**: the performance preset.
+`add-to-steam.sh` adds one entry, **Tokyo Jungle**, which starts at 1x and 60 fps.
 
-To use another preset for an entry, set its Launch Options to `%command% balanced` (or `quality` / `performance`).
+To use another preset, change it in the in-game menu, or set the Launch Options to `%command% balanced` (or `quality`).
 Adding `ps3-buttons` keeps the PS3 button prompts. You can also put one preset word in `~/TokyoJungle/settings.txt`.
 
 Controls use Steam's default "Gamepad" layout for non-Steam games:

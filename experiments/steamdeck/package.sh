@@ -30,12 +30,12 @@ game files over SSH. By hand:
 3. In Desktop Mode with Steam running: ~/TokyoJungle/add-to-steam.sh
 4. Play from Game Mode: Library > Non-Steam > Tokyo Jungle.
 
-Two entries are added: "Tokyo Jungle" (quality) and "Tokyo Jungle (60 fps)".
+One entry is added: "Tokyo Jungle" (1x, 60 fps).
 Presets, as Launch Options after %command% (e.g. "%command% balanced") or
 as one word in ~/TokyoJungle/settings.txt:
-  quality       3x render scale, steady 30 fps (default)
-  balanced      2x render scale, steady 30 fps
-  performance   1x, 60 fps
+  performance   1x, 60 fps (default)
+  balanced      2x render scale, 30 fps
+  quality       3x render scale, 30 fps (lower in heavy scenes)
   ps3-buttons   keep the PS3 button prompts (add after a preset)
 Log: ~/.local/share/tokyojungle/last-run.log
 TXT
