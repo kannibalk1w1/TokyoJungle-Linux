@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tokyo Jungle for Linux
+Exec=AppRun
+Icon=tokyojungle
+Categories=Game;
+Terminal=false

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Tokyo Jungle for Linux",
+  "repo": "kannibalk1w1/TokyoJungle-Linux",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Tokyo Jungle package (.pkg), European (NPEA00275) or North American (NPUA80523) PSN release, v1.00 without the update",
+      "formats": [{ "type": "file", "extensions": ["pkg"] }]
+    },
+    {
+      "id": "rap",
+      "label": "Your game's licence (.rap)",
+      "help": "EP9000-NPEA00275_00-00000020120613AR.rap or UP9000-NPUA80523_00-TOKYOJUNGLE00001.rap",
+      "role": "key",
+      "formats": [{ "type": "file", "extensions": ["rap"] }]
+    }
+  ],
+  "prepare": {
+    "program": ["TokyoJungle-x86_64.AppImage"],
+    "args": ["--prepare", "--game={input:game}", "--rap={input:rap}"],
+    "label": "Building the game from your copy. It downloads six small source files from GitHub, needed to read your package and licence.",
+    "done": ["{data}/bin/tokyojungle", "{data}/bin/built-with"]
+  },
+  "start": { "program": ["TokyoJungle-x86_64.AppImage"] },
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/launcher.ini" }] }
+  ],
+  "settings": [
+    {
+      "id": "preset",
+      "label": "Graphics",
+      "help": "Also in the game: press both sticks (L3 + R3) or F1.",
+      "choices": [
+        { "label": "Performance (1x, 60 fps)", "set": { "game/preset": "performance" } },
+        { "label": "Balanced (2x, 30 fps)", "set": { "game/preset": "balanced" } },
+        { "label": "Quality (3x, 30 fps)", "set": { "game/preset": "quality" } }
+      ],
+      "defaults": { "game/preset": "performance" }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Display",
+      "choices": [
+        { "label": "Window", "set": { "game/fullscreen": "0" } },
+        { "label": "Full Screen", "set": { "game/fullscreen": "1" } }
+      ],
+      "defaults": { "game/fullscreen": "0" }
+    },
+    {
+      "id": "buttons",
+      "label": "Button Names",
+      "choices": [
+        { "label": "A B X Y", "set": { "game/buttons": "xbox" } },
+        { "label": "PlayStation", "set": { "game/buttons": "ps3" } }
+      ],
+      "defaults": { "game/buttons": "xbox" }
+    }
+  ],
+  "saves": ["{data}/savedata", "{data}/game/gamedata/trophies", "{data}/menu-settings.txt"],
+  "folders": {
+    "saves": [{ "path": "{data}/savedata" }],
+    "mods": [{ "path": "{data}/mods" }]
+  },
+  "actions": [
+    { "id": "saves", "label": "Saves", "open": "saves" },
+    { "id": "mods", "label": "Mods", "help": "One folder per mod, laid out like the game's USRDIR.", "open": "mods" }
+  ],
+  "system": { "linux": { "glibc": "2.31", "graphics": { "vulkan": "1.3" } } }
+}

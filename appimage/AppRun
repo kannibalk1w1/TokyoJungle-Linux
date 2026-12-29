@@ -1,0 +1,40 @@
+#!/bin/sh
+# Tokyo Jungle for Linux: builds the game from the player's own copy, then runs it.
+#
+#   TokyoJungle.AppImage --prepare --game=<package>.pkg --rap=<licence>.rap
+#   TokyoJungle.AppImage [performance|balanced|quality] [ps3-buttons]
+#
+# Everything it makes goes in one folder: $RECOMPLAUNCHER_DATA when RecompLauncher
+# starts it, else $TJ_HOME, else ~/.local/share/tokyojungle.
+APP="$(dirname "$(readlink -f "$0")")"
+TJ_HOME="${RECOMPLAUNCHER_DATA:-${TJ_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/tokyojungle}}"
+export TJ_HOME
+mkdir -p "$TJ_HOME" || exit 1
+case "${1:-}" in
+  --prepare) shift; exec "$APP/python/bin/python3" -I -B "$APP/prepare.py" "$@" ;;
+  -h|--help) sed -n '2,9s/^# \{0,1\}//p' "$APP/AppRun"; exit 0 ;;
+esac
+say() {
+  echo "$1" >&2
+  [ -n "${RECOMPLAUNCHER:-}" ] && return
+  if command -v kdialog >/dev/null 2>&1; then kdialog --title "Tokyo Jungle" --msgbox "$1"
+  elif command -v zenity >/dev/null 2>&1; then zenity --info --no-markup --title="Tokyo Jungle" --text="$1"; fi
+}
+if [ ! -x "$TJ_HOME/bin/tokyojungle" ]; then
+  say "The game has not been built yet. In a terminal, run this file with: --prepare --game=<your .pkg> --rap=<your .rap>"
+  exit 1
+fi
+if [ "$(cut -d' ' -f1 "$TJ_HOME/bin/built-with" 2>/dev/null)" != "$(cat "$APP/version")" ]; then
+  say "This is a newer version. Run --prepare again to rebuild the game; your saves are kept."
+  [ -n "${RECOMPLAUNCHER:-}" ] && exit 1
+fi
+# launcher.ini: what RecompLauncher's settings page writes. Words on the command line win.
+ini() { sed -n "s/^$1[ ]*=[ ]*//p" "$TJ_HOME/launcher.ini" 2>/dev/null | tail -1; }
+if [ $# -eq 0 ]; then
+  case "$(ini preset)" in performance|balanced|quality) set -- "$(ini preset)" ;; esac
+  [ "$(ini buttons)" = ps3 ] && set -- "$@" ps3-buttons
+fi
+[ "$(ini fullscreen)" = 1 ] && export PS3RECOMP_FULLSCREEN="${PS3RECOMP_FULLSCREEN:-1}"
+case "$(ini language)" in ''|*[!0-9]*) ;; *) export PS3_SYSTEM_LANGUAGE="${PS3_SYSTEM_LANGUAGE:-$(ini language)}" ;; esac
+export TJ_LIBS="$APP/lib"
+exec bash "$APP/run.sh" "$@"

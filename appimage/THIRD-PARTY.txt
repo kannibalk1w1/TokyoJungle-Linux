@@ -1,0 +1,16 @@
+Tools and libraries in this AppImage, each under its own licence:
+
+  Zig (MIT) with LLVM/Clang (Apache-2.0 with LLVM exceptions)   https://ziglang.org
+  CPython (PSF)                                                 https://www.python.org
+  python-build-standalone (MPL-2.0)                             https://github.com/astral-sh/python-build-standalone
+  PyCryptodome (BSD / public domain), Capstone (BSD), certifi (MPL-2.0)
+  ps3recomp (MIT), sp00nznet                                    https://github.com/sp00nznet/ps3recomp
+  Tokyo Jungle port (MIT), sp00nznet, LasVola and contributors  https://github.com/sp00nznet/tokyojungle
+  Recomp Achievements library, with rcheevos and cJSON (MIT)    https://github.com/elripalda/RecompAchievements
+  SDL 2/3 (zlib), glslang and SPIRV-Tools (BSD/Apache-2.0), libstdc++ (GPLv3 with the runtime exception)
+  AppImage type 2 runtime (MIT)
+
+Downloaded when you build the game, not included, as they hold console keys: two files of RPCS3 (GPL-2.0),
+two of ps3recomp, one of the ps3recomp fork and one of resistance-recomp.
+
+No part of the game is included. It is built on your machine from your own copy.
