@@ -1,0 +1,4 @@
+# A green Pomeranian, three times as big and very hard to beat.
+Pomeranian: size x3, life 600, stamina x3, attack x5, defence 80, speed x1.3
+colour data/edge/em_pome*.tex hue 90 saturation 1.2
+text "Pomeranian" = "Dogzilla"

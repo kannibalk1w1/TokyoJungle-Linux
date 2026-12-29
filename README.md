@@ -141,13 +141,13 @@ North American DLC works in the European game too. On the Deck, run `install-to-
 
 ## Mods
 
-Put each mod in its own folder inside `mods/` (on the Deck, `~/TokyoJungle/mods/`), laid out like the game's `USRDIR`:
+Mods are small text recipes, changed files, or both. Copy an example from [`mod-examples/`](mod-examples) into `mods/`
+(on the Deck, `~/TokyoJungle/mods/`): dinosaurs in Tokyo, giant chicks, a green Dogzilla, a red sky. A whole mod can be
 
-    mods/blue-pomeranian/data/edge/em_pome1.tex
+    spawn Wolf, Jackal = Deinonychus
+    Pomeranian: size x3, life 600
 
-The game reads those files in place of its own, which are never changed. If two mods have the same file, the one later in
-the alphabet wins. Put `_` in front of a mod's name to turn it off. Replacing textures works; replacing one animal's
-model with another's has not worked yet.
+Put `_` in front of a mod's name to turn it off. How to make your own: [docs/MODS.md](docs/MODS.md).
 
 ## Known issues
 

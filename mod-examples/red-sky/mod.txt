@@ -1,0 +1,2 @@
+# A blood red sky at every hour. Only looks: scores still count.
+colour data/map/sky/*sky*.gtf tint #ff3a20

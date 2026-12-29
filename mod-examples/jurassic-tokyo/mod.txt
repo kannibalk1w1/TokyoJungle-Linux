@@ -1,0 +1,4 @@
+# Dinosaurs have taken over: they replace the hunters and the birds, and giant moas graze.
+spawn Wolf, Jackal, Lycaon, Hyena, Lion, Lioness, Tiger, Black panther, Bear, Polar bear, Beagle, Tosa, Golden retriever = Deinonychus, Dilophosaurus
+spawn Crow, Pigeon = Archaeopteryx, Pteranodon
+spawn Sheep, Goat, Pig, Boar, Dairy cow, Buffalo, Zebra = Giant moa

@@ -1,0 +1,4 @@
+# Boss music in the first three areas of the soundtrack. Only sound: scores still count.
+replace data/snd/04_tj_stage01.sgd = data/snd/15_tj_battle01.sgd
+replace data/snd/05_tj_stage02.sgd = data/snd/33_tj_battle02.sgd
+replace data/snd/06_tj_stage03.sgd = data/snd/41_tj_battle03.sgd

@@ -1,0 +1,3 @@
+# Tokyo belongs to chicks and rabbits, four times their size.
+spawn all = Chick, Rabbit
+spawn all size 4
