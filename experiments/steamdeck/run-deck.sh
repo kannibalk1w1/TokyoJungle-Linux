@@ -58,6 +58,10 @@ export PS3RECOMP_VK_KICK="${PS3RECOMP_VK_KICK:-1}"
 if grep -qs Valve /sys/class/dmi/id/board_vendor; then
   export PS3RECOMP_VK_UI_MAX="${PS3RECOMP_VK_UI_MAX:-2}" PS3RECOMP_VK_WIDE="${PS3RECOMP_VK_WIDE:-1}"
 fi
+# In Steam's Game Mode ask for the whole screen: a 1280x720 window gets its black bars from Steam itself there.
+if [ "${XDG_CURRENT_DESKTOP:-}" = gamescope ] || [ -n "${GAMESCOPE_WAYLAND_DISPLAY:-}" ]; then
+  export PS3RECOMP_FULLSCREEN="${PS3RECOMP_FULLSCREEN:-1}"
+fi
 export PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE="${PS3RECOMP_VKB_LAZY_TEXTURE_RELEASE:-1}"
 # Clear only what the last SPU job used of its local store; keep the job threads,
 # and poll briefly for the next job or its end before sleeping (0 = off each).
