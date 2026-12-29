@@ -14,7 +14,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$R:$R" -w "$R" "$IMG" bash -euo pipefail -c '
 R="$1"; B="$2"; J="$3"
 cmake -S "$R/tokyojungle" -B "$B" -G Ninja \
-  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "-DTJ_VERSION=${4:-0.0.0}" \
   -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
   -DPS3RECOMP_DIR="$R/ps3recomp" \
   -DTJ_ENABLE_SPU=ON -DTJ_ENABLE_GENERATED_VM_FAST_ACCESS=ON -DTJ_ENABLE_SPU_FUSE=ON -DTJ_ENABLE_SPU_VERIFY=OFF \
@@ -29,6 +29,6 @@ cmake -S "$R/tokyojungle" -B "$B" -G Ninja \
   -DTJ_DIAG_TASK9A00_DIRECT_TAIL=OFF -DTJ_DIAG_TASK9A00_HOT_LOOP_TAIL=OFF \
   -DTJ_TASK9A00_HOT_LOOP_TAIL=OFF
 cmake --build "$B" --target tokyojungle --parallel "$J"
-' _ "$R" "$B" "$J"
+' _ "$R" "$B" "$J" "${TJ_VERSION:-0.0.0}"
 echo "built: $B/tokyojungle"
 objdump -T "$B/tokyojungle" | grep -o "GLIBC_[0-9.]*" | sort -uV | tail -1 | sed "s/^/max glibc symbol: /"

@@ -293,7 +293,7 @@ def main():
                 + (f"  compile={r['compile'][:6]}" if a.compile else ""))
     results.sort(key=lambda r: r["image_id"])
 
-    if not manifest:
+    if not MANIFEST.exists():
         MANIFEST.write_text(json.dumps({
             "eboot_sha256": digest, "eboot_revision": KNOWN_EBOOTS.get(digest, "unknown"),
             "images": {r["name"]: {"offset": int(r["eboot_offset"], 16), "size": r["size"],

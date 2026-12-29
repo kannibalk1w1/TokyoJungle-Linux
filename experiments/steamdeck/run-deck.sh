@@ -22,7 +22,8 @@
 # Without a terminal (Steam) the log goes to ~/.local/share/tokyojungle/last-run.log
 # (older runs: last-run.1.log .. last-run.4.log), with fps lines (TJ_VKB_PERF=1).
 set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# TJ_HOME: one folder for everything (the AppImage sets it, with TJ_LIBS for its SDL).
+HERE="${TJ_HOME:-$(cd "$(dirname "$0")" && pwd)}"
 PRESET=""; PS3_BUTTONS=0
 WORDS=("$@")
 [ ${#WORDS[@]} -eq 0 ] && [ -f "$HERE/settings.txt" ] && { read -r -a WORDS < <(grep -v '^#' "$HERE/settings.txt" | tr '\n' ' ') || true; }
@@ -43,6 +44,7 @@ echo "Tokyo Jungle: ${PRESET} (scale ${TJ_DECK_SCALE}x, ${TJ_DECK_FPS} fps, prom
 GAME="$HERE/game"; BIN="$HERE/bin/tokyojungle"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}/tokyojungle"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/tokyojungle"
+[ -n "${TJ_HOME:-}" ] && { DATA="$TJ_HOME"; CACHE="$TJ_HOME/cache"; }
 mkdir -p "$DATA/savedata" "$CACHE/spirv" "$HERE/mods"
 export PS3_VFS_ROOT="$GAME/assets" PS3_SAVEDATA_ROOT="$DATA/savedata" PS3_MODS_ROOT="$HERE/mods"
 export TJ_RENDERER=vulkan PS3RECOMP_VK_WINDOW=${PS3RECOMP_VK_WINDOW-1} PS3RECOMP_SPIRV_CACHE="$CACHE/spirv"
@@ -79,6 +81,7 @@ case "$AA" in
   *) echo "TJ_DECK_AA must be fxaa, mlaa or off" >&2; exit 2 ;;
 esac
 cd "$GAME"
+[ -n "${TJ_LIBS:-}" ] && export LD_LIBRARY_PATH="$TJ_LIBS${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 # TJ_DECK_GPU_PIN=1 pins the GPU clock at its 1600 MHz maximum while the game
 # runs (Steam's own "Manual GPU clock" helper), then puts back what was there.
 # Since the GPU-side depth and frame copies no setting needs it; it is kept for

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build Tokyo Jungle for Linux (and optionally the Steam Deck) from your own
 # copy of the game: the EU PSN release NPEA00275 (.pkg) and its licence (.rap).
+# The US release NPUA80523 is accepted too, but untested.
 #
 #   ./build.sh --pkg <game.pkg> --rap <licence.rap> [--deck] [--jobs N]
 #

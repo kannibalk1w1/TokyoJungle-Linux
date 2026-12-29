@@ -9,11 +9,12 @@ cd "$R"
 
 # name                     url                                                   revision
 REPOS=(
-  "ps3recomp               https://github.com/kannibalk1w1/ps3recomp.git          f15ec04e29dcf1336b1ef882a1860157d1eeb1b0"
-  "tokyojungle             https://github.com/kannibalk1w1/tokyojungle.git        32d8ff51ca420bed9afbdcdb12125ed493f5c3fc"
+  "ps3recomp               https://github.com/kannibalk1w1/ps3recomp.git          5079ee7d26d95fb29683b0a4d8410e99057d5fe5"
+  "tokyojungle             https://github.com/kannibalk1w1/tokyojungle.git        4f558e963fefd7f3f96ab84ca0b381ba965730f5"
   "ps3recomp-upstream      https://github.com/sp00nznet/ps3recomp.git             e85647a33ce5f9391788f0e3f52ab395a7fe6a89"
   "research/Vulkan-Headers https://github.com/KhronosGroup/Vulkan-Headers.git     27673755cc88467e5d201001df7152475275a97f"
   "research/resistance-recomp https://github.com/erikomis/resistance-recomp.git   72fae9fdeed08c1ae4369aab3fcdde05c83b870d"
+  "research/RecompAchievements https://github.com/elripalda/RecompAchievements.git 493eca89f4951a6055008bcdba83e00ed39aeae5"
 )
 # RPCS3's key derivation reference, read (not embedded) by the input preparation.
 RPCS3_REV=b8ca6d953f734900c23f2cfbe79a36e598171553

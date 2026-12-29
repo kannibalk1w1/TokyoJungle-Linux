@@ -17,8 +17,9 @@ translated to C/C++ and compiled for x86-64, then run on a reimplementation of t
 
 ## What you need
 
-- **The game**, as the **European PSN release NPEA00275**: its `.pkg` and the matching `.rap` licence file. The
-  disc version and other regions are not supported yet.
+- **The game**, as the **European PSN release NPEA00275**: its `.pkg` (the game itself, not the 1.01 update) and the
+  matching `.rap` licence file. The North American release NPUA80523 is accepted too, but **has not been tested yet**.
+  The Japanese disc version is not supported.
 - **A Linux x86-64 PC** to build on, with about 10 GB of free disk space (the game files take 4.3 GB).
   - The desktop build has been tested on Arch-based CachyOS.
   - The package names below for Debian/Ubuntu are a best guess and have not been tested.
@@ -111,7 +112,6 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 - **Cheats**: full life, never hungry, endless stamina, food never runs out, strong, super bite, stealth and jump height.
   Full life, never hungry and jump height are tested; the others have not been confirmed in play yet.
 - **Developer**: the game's own performance bar and collision boxes, and a few display switches.
-
 - **Trophies**: the game's 13 trophies, with the date you got each one. A pop-up shows when you unlock one.
 
 Graphics settings are saved, and used again whenever you start with the same preset. Cheats are off at every start.
@@ -135,7 +135,7 @@ model with another's has not worked yet.
 
 ## Known issues
 
-- Only the EU PSN release is supported.
+- Only the European PSN release has been tested. The scripts accept the North American one, but nobody has played it yet.
 - The Controls screen (SELECT) still shows PlayStation buttons. The in-game prompts use Deck buttons.
 - On a desktop, 3x and 4x need a strong GPU. Use `balanced` or `performance` if the frame rate drops.
 - Survival is the tested mode. Expect bugs elsewhere.
@@ -151,6 +151,7 @@ model with another's has not worked yet.
 | `ps3recomp-upstream/` | [sp00nznet/ps3recomp](https://github.com/sp00nznet/ps3recomp) at `e85647a`: the Vulkan draw engine the bridge builds against, plus PKG/EDAT tools. |
 | `research/Vulkan-Headers/` | Khronos Vulkan headers. |
 | `research/resistance-recomp/` | erikomis/resistance-recomp, whose SELF decryption tool is used to prepare the input. |
+| `research/RecompAchievements/` | [elripalda/RecompAchievements](https://github.com/elripalda/RecompAchievements): shows the trophies in RecompLauncher. It does nothing when the game is started any other way. |
 | `experiments/key_vault.*` | RPCS3's key-derivation reference (`rpcs3/Crypto/key_vault.*`), read during input preparation. |
 
 `build.sh` then works through four steps:
@@ -171,7 +172,7 @@ Parts of this work are offered back upstream:
 
 - [sp00nznet](https://github.com/sp00nznet): ps3recomp and the original Tokyo Jungle recompilation project.
 - The tokyojungle contributors, including LasVola's Survival-mode work.
-- erikomis (resistance-recomp), the RPCS3 project, Khronos.
+- erikomis (resistance-recomp), elripalda (Recomp Achievements), the RPCS3 project, Khronos.
 - *Tokyo Jungle* is © Sony Interactive Entertainment. This project is not affiliated with or endorsed by Sony.
 
 ## Licence
