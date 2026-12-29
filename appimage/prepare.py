@@ -1,6 +1,7 @@
 """Build the game from the player's own package and licence.
 
     --game=<.pkg> --rap=<.rap> [--jobs=N]
+    --dlc=<folder>        install the DLC packages (.pkg with their .rap) of a folder; after the build
 
 Runs inside the AppImage's own Python. Reads the AppImage, writes only to $TJ_HOME:
 game/ (the decrypted copy), build/ (work files) and bin/tokyojungle.
@@ -226,12 +227,44 @@ def link(objects):
     return out
 
 
+def unpack_tools():
+    WORK.mkdir(parents=True, exist_ok=True)
+    (WORK / "prepare.log").write_text("Tokyo Jungle %s\n" % VERSION)
+    progress(0.01, "Unpacking the tools")
+    shutil.rmtree(TREE, ignore_errors=True)
+    shutil.copytree(APP / "tree", TREE)
+    subprocess.run(["chmod", "-R", "u+w", str(TREE)], check=True)
+    fetch_sources()
+
+
+def install_dlc(folder):
+    if not (HOME / "game/assets/USRDIR").is_dir():
+        raise Stop("Build the game first; then add the DLC.")
+    if not folder.is_dir():
+        raise Stop("%s is not a folder" % folder)
+    unpack_tools()
+    try:
+        run("Installing DLC", [sys.executable, "tokyojungle/scripts/add_dlc.py", "--game", HOME / "game", folder], 0.1, 0.9, 20)
+    finally:
+        for line in (WORK / "prepare.log").read_text(errors="replace").splitlines():
+            if line.startswith(("installed ", "skipped ", "DLC:")) or "DLC slots installed" in line:
+                print(line, flush=True)
+        for name in ("tree", "zig-cache"):
+            shutil.rmtree(WORK / name, ignore_errors=True)
+    progress(1, "DLC installed")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--game", type=Path, required=True)
-    parser.add_argument("--rap", type=Path, required=True)
+    parser.add_argument("--game", type=Path)
+    parser.add_argument("--rap", type=Path)
     parser.add_argument("--jobs", type=int, default=0)
+    parser.add_argument("--dlc", type=Path)
     args = parser.parse_args()
+    if args.dlc:
+        return install_dlc(args.dlc.expanduser().resolve())
+    if not args.game or not args.rap:
+        parser.error("--game and --rap are needed")
     game, rap = args.game.expanduser().resolve(), args.rap.expanduser().resolve()
     memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") >> 30
     jobs = args.jobs or max(1, min(os.cpu_count() or 2, memory // 2))
@@ -241,13 +274,7 @@ def main():
     if built.exists() and built.read_text() == stamp and (HOME / "bin/tokyojungle").exists():
         progress(1, "Already built")
         return
-    WORK.mkdir(parents=True, exist_ok=True)
-    (WORK / "prepare.log").write_text("Tokyo Jungle %s\n" % VERSION)
-    progress(0.01, "Unpacking the tools")
-    shutil.rmtree(TREE, ignore_errors=True)
-    shutil.copytree(APP / "tree", TREE)
-    subprocess.run(["chmod", "-R", "u+w", str(TREE)], check=True)
-    fetch_sources()
+    unpack_tools()
     prepare_game(game, rap, title)
     generate(jobs)
     program = link(compile_all(jobs))

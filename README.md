@@ -17,8 +17,8 @@ translated to C/C++ and compiled for x86-64, then run on a reimplementation of t
 
 ## What you need
 
-- **The game**, as the **European PSN release NPEA00275**: its `.pkg` (the game itself, not the 1.01 update) and the
-  matching `.rap` licence file. The North American release NPUA80523 is accepted too, but **has not been tested yet**.
+- **The game**, as the **European (NPEA00275)** or **North American (NPUA80523) PSN release**: its `.pkg` (the game
+  itself, not the 1.01 update) and the matching `.rap` licence file.
   The Japanese disc version is not supported.
 - **A Linux x86-64 PC** to build on, with about 10 GB of free disk space (the game files take 4.3 GB).
   - The desktop build has been tested on Arch-based CachyOS.
@@ -118,10 +118,10 @@ Graphics settings are saved, and used again whenever you start with the same pre
 The game still saves and records scores with cheats on, so keep a copy of
 `~/.local/share/tokyojungle/savedata` if you care about your records. `TJ_MENU=0` turns the menu off.
 
-## DLC (untested)
+## DLC
 
 `./add-dlc.sh <folder>` installs your own DLC: the `.pkg` files with their `.rap` licences, European or North American.
-On the Deck, run `install-to-deck.sh` again afterwards. This has not been tried with real DLC files yet.
+North American DLC works in the European game too. On the Deck, run `install-to-deck.sh` again afterwards.
 
 ## Mods
 
@@ -135,7 +135,7 @@ model with another's has not worked yet.
 
 ## Known issues
 
-- Only the European PSN release has been tested. The scripts accept the North American one, but nobody has played it yet.
+- The European release has been played the most. The North American one has had a short test only (tutorial and Survival).
 - The Controls screen (SELECT) still shows PlayStation buttons. The in-game prompts use Deck buttons.
 - On a desktop, 3x and 4x need a strong GPU. Use `balanced` or `performance` if the frame rate drops.
 - Survival is the tested mode. Expect bugs elsewhere.

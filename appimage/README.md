@@ -11,6 +11,8 @@ its own compiler and Python. It contains nothing from the game. Its layout follo
 ./TokyoJungle-x86_64.AppImage                                                                 # play
 ```
 
+DLC: put your `.pkg` files and their `.rap` files in the `dlc` folder there. The next start installs them.
+
 Everything it makes goes in `~/.local/share/tokyojungle`, or in the folder named by `TJ_HOME`. About 7 GB is needed
 while building. `--prepare` needs the internet: the source files that hold console keys are not included, so it downloads
 them from their own projects and checks them.

@@ -61,11 +61,13 @@
   "saves": ["{data}/savedata", "{data}/game/gamedata/trophies", "{data}/menu-settings.txt"],
   "folders": {
     "saves": [{ "path": "{data}/savedata" }],
-    "mods": [{ "path": "{data}/mods" }]
+    "mods": [{ "path": "{data}/mods" }],
+    "dlc": [{ "path": "{data}/dlc" }]
   },
   "actions": [
     { "id": "saves", "label": "Saves", "open": "saves" },
-    { "id": "mods", "label": "Mods", "help": "One folder per mod, laid out like the game's USRDIR.", "open": "mods" }
+    { "id": "mods", "label": "Mods", "help": "One folder per mod, laid out like the game's USRDIR.", "open": "mods" },
+    { "id": "dlc", "label": "DLC", "help": "Put your DLC .pkg files here with their .rap files. The next start installs them.", "open": "dlc" }
   ],
   "system": { "linux": { "glibc": "2.31", "graphics": { "vulkan": "1.3" } } }
 }

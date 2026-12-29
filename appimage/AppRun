@@ -4,15 +4,17 @@
 #   TokyoJungle.AppImage --prepare --game=<package>.pkg --rap=<licence>.rap
 #   TokyoJungle.AppImage [performance|balanced|quality] [ps3-buttons]
 #
+# DLC: put your .pkg files with their .rap files in the dlc folder below; the next start installs them.
+#
 # Everything it makes goes in one folder: $RECOMPLAUNCHER_DATA when RecompLauncher
 # starts it, else $TJ_HOME, else ~/.local/share/tokyojungle.
 APP="$(dirname "$(readlink -f "$0")")"
 TJ_HOME="${RECOMPLAUNCHER_DATA:-${TJ_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/tokyojungle}}"
 export TJ_HOME
-mkdir -p "$TJ_HOME" || exit 1
+mkdir -p "$TJ_HOME/dlc" "$TJ_HOME/mods" || exit 1
 case "${1:-}" in
   --prepare) shift; exec "$APP/python/bin/python3" -I -B "$APP/prepare.py" "$@" ;;
-  -h|--help) sed -n '2,9s/^# \{0,1\}//p' "$APP/AppRun"; exit 0 ;;
+  -h|--help) sed -n '2,10s/^# \{0,1\}//p' "$APP/AppRun"; exit 0 ;;
 esac
 say() {
   echo "$1" >&2
@@ -27,6 +29,14 @@ fi
 if [ "$(cut -d' ' -f1 "$TJ_HOME/bin/built-with" 2>/dev/null)" != "$(cat "$APP/version")" ]; then
   say "This is a newer version. Run --prepare again to rebuild the game; your saves are kept."
   [ -n "${RECOMPLAUNCHER:-}" ] && exit 1
+fi
+# DLC that was added or changed since the last start
+DLC="$(cd "$TJ_HOME/dlc" && find . -type f \( -iname '*.pkg' -o -iname '*.rap' \) -exec ls -ln {} + 2>/dev/null | sort | cksum)"
+if [ -n "$(find "$TJ_HOME/dlc" -iname '*.pkg' -print -quit)" ] && [ "$DLC" != "$(cat "$TJ_HOME/dlc/.installed" 2>/dev/null)" ]; then
+  if OUT="$("$APP/python/bin/python3" -I -B "$APP/prepare.py" --dlc="$TJ_HOME/dlc" 2>&1)"; then echo "$OUT" >&2
+  else say "Some DLC was not installed:
+$(echo "$OUT" | grep -v '^progress\|^installed' | head -12)"; fi
+  echo "$DLC" > "$TJ_HOME/dlc/.installed"
 fi
 # launcher.ini: what RecompLauncher's settings page writes. Words on the command line win.
 ini() { sed -n "s/^$1[ ]*=[ ]*//p" "$TJ_HOME/launcher.ini" 2>/dev/null | tail -1; }
