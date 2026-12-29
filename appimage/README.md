@@ -4,7 +4,7 @@
 its own compiler and Python. It contains nothing from the game. Its layout follows what
 [RecompLauncher](https://recomplauncher.com) asks of Linux ports (`recomplauncher.json`).
 
-**Not released yet.**
+**Not released yet.** Building takes about 5 minutes on a Steam Deck and 1.5 minutes on a fast PC.
 
 ```sh
 ./TokyoJungle-x86_64.AppImage --prepare --game=/path/to/game.pkg --rap=/path/to/licence.rap   # once
