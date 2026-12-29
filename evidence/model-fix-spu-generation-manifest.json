@@ -29,7 +29,7 @@
   },
   "spu_helpers": {
    "path": "ps3recomp/runtime/spu/spu_helpers.h",
-   "sha256": "774d5c8a52f42109dc711f4cc070d13983246467b3f6e19018d8a0f937b9120b"
+   "sha256": "f7129dfc0d9fe9e351963df68e64b3bd71f6b2e135165b780caf342d52df608c"
   },
   "registry": {
    "path": "tokyojungle/src/gen/spu_workloads.c",
