@@ -33,6 +33,20 @@ translated to C/C++ and compiled for x86-64, then run on a reimplementation of t
   container. The build runs inside Valve's Steam Runtime SDK container, so the result runs on SteamOS without installing
   anything there.
 
+## The easy way: one file
+
+Download `TokyoJungle-x86_64.AppImage` from [Releases](https://github.com/kannibalk1w1/TokyoJungle-Linux/releases). It
+brings its own compiler and builds the game from your copy, on a PC or on the Deck itself; nothing else to install.
+
+```sh
+chmod +x TokyoJungle-x86_64.AppImage
+./TokyoJungle-x86_64.AppImage --prepare --game=/path/to/game.pkg --rap=/path/to/licence.rap   # once, 2 to 5 minutes
+./TokyoJungle-x86_64.AppImage                                                                 # play
+```
+
+Everything goes in `~/.local/share/tokyojungle`: put DLC in its `dlc` folder and mods in `mods`. More in
+[appimage/README.md](appimage/README.md). The rest of this page is for building from source.
+
 ## Build and play on a Linux PC
 
 ```sh
@@ -42,8 +56,6 @@ cd TokyoJungle-Linux
 ./build.sh --pkg /path/to/game.pkg --rap /path/to/licence.rap
 ./play.sh                                    # or: ./play.sh quality --fullscreen
 ```
-
-When you pick Survival, the game shows a white screen with a START card: press START (Tab on the keyboard).
 
 `build.sh` takes a while the first time: about 4.3 GB is decrypted and around 40 MB of generated code is compiled. Run it
 again after updating and it reuses what is already done.
