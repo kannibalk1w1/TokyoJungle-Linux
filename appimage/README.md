@@ -4,14 +4,15 @@
 its own compiler and Python. It contains nothing from the game. Its layout follows what
 [RecompLauncher](https://recomplauncher.com) asks of Linux ports (`recomplauncher.json`).
 
-**Not released yet.** Building takes about 5 minutes on a Steam Deck and 1.5 minutes on a fast PC.
+Download it from [Releases](https://github.com/kannibalk1w1/TokyoJungle-Linux/releases). The one-time build takes about
+5 minutes on a Steam Deck and 1.5 minutes on a fast PC.
 
 ```sh
 ./TokyoJungle-x86_64.AppImage --prepare --game=/path/to/game.pkg --rap=/path/to/licence.rap   # once
 ./TokyoJungle-x86_64.AppImage                                                                 # play
 ```
 
-DLC: put your `.pkg` files and their `.rap` files in the `dlc` folder there. The next start installs them.
+DLC: put your `.pkg` files and their `.rap` files in the `dlc` folder of the folder below. The next start installs them.
 
 Everything it makes goes in `~/.local/share/tokyojungle`, or in the folder named by `TJ_HOME`. About 7 GB is needed
 while building. `--prepare` needs the internet: the source files that hold console keys are not included, so it downloads

@@ -115,8 +115,12 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 - **Trophies**: the game's 13 trophies, with the date you got each one. A pop-up shows when you unlock one.
 
 Graphics settings are saved, and used again whenever you start with the same preset. Cheats are off at every start.
-The game still saves and records scores with cheats on, so keep a copy of
-`~/.local/share/tokyojungle/savedata` if you care about your records. `TJ_MENU=0` turns the menu off.
+Once you use a cheat or a developer option, Survival scores no longer count until you restart the game: they are not sent
+to RecompLauncher and your best scores stay as they were. A run you saved and continue later does not count then either.
+Everything else (points to spend, unlocked animals, trophies) is still saved. `TJ_MENU=0` turns the menu off.
+
+Offline, the original game forgets your best scores at every start, and the next run replaces them even if it is worse.
+Here they are kept.
 
 ## DLC
 
