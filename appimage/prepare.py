@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import ssl
 import subprocess
@@ -60,7 +61,7 @@ def environment():
     env = {k: v for k, v in os.environ.items() if k not in ("LD_LIBRARY_PATH", "PYTHONPATH", "PYTHONHOME", "LD_PRELOAD")}
     # zig needs writable caches; CC is what the scripts build their one small helper with
     env.update(PYTHONDONTWRITEBYTECODE="1", ZIG_GLOBAL_CACHE_DIR=str(WORK / "zig-cache"), ZIG_LOCAL_CACHE_DIR=str(WORK / "zig-cache"),
-               CC="%s cc -target %s" % (APP / "zig/zig", PLAN["target"]))
+               CC=shlex.join([str(APP / "zig/zig"), "cc", "-target", PLAN["target"]]))
     return env
 
 
