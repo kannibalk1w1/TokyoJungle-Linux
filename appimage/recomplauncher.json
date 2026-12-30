@@ -34,6 +34,7 @@
       "help": "Also in the game: press both sticks (L3 + R3) or F1.",
       "choices": [
         { "label": "Performance (1x, 60 fps)", "set": { "game/preset": "performance" } },
+        { "label": "Battery Saver (1x, locked 30 fps)", "set": { "game/preset": "battery" } },
         { "label": "Balanced (2x, 30 fps)", "set": { "game/preset": "balanced" } },
         { "label": "Quality (3x, 30 fps)", "set": { "game/preset": "quality" } }
       ],

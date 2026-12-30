@@ -62,9 +62,10 @@ again after updating and it reuses what is already done.
 
 | Preset (`play.sh <preset>`) | Render scale | Frame rate |
 | --- | --- | --- |
-| `performance` (default) | 1x (1280×720) + FXAA | 60 |
+| `performance` (default) | 1x (1280×720) + FXAA | 60 (Deck: dips to 50-58 in the busiest scenes) |
 | `balanced` | 2x (2560×1440) | 30 |
 | `quality` | 3x (3840×2160) | 30 (Deck: about 23 in heavy scenes) |
+| `battery` | 1x (1280×720) + FXAA | 30, locked |
 
 On a screen of 1080p or more, text and icons are drawn at the screen's sharpness in every preset.
 
@@ -83,7 +84,7 @@ The game is built on a PC and copied to the Deck.
 
 `add-to-steam.sh` adds one entry, **Tokyo Jungle**, which starts at 1x and 60 fps.
 
-To use another preset, change it in the in-game menu, or set the Launch Options to `%command% balanced` (or `quality`).
+To use another preset, change it in the in-game menu, or set the Launch Options to `%command% balanced` (or `quality`, `battery`).
 Adding `ps3-buttons` keeps the PS3 button prompts. You can also put one preset word in `~/TokyoJungle/settings.txt`.
 
 Controls use Steam's default "Gamepad" layout for non-Steam games:
@@ -124,6 +125,10 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 - **Graphics**: change the profile, render scale (1x to 4x), frame rate (30 or 60) and FXAA while playing, or show the
   frame rate. **Fill the screen** removes the black bars on a screen that is not 16:9 (Steam Deck, ultrawide) by showing more
   of the city; menus stay 16:9. It is on by default on a Steam Deck. **Sharper upscaling (FSR)** helps a low render scale on a 1080p or larger screen.
+  The **Battery saver** profile is 1x with a locked 30 fps: about 10 W on a Steam Deck instead of 13 to 15.
+  **Full speed in busy scenes** (Steam Deck only, on by default) raises the graphics clock to 1600 MHz when frames come late,
+  and gives it back when the scene gets easier, when it does not help, and when the game ends. It costs about 1 W while it is up.
+  A clock you set yourself in Steam's Performance menu is left alone.
 - **Cheats**: full life, never hungry, endless stamina, food never runs out, strong, super bite, stealth and jump height.
   Full life, never hungry and jump height are tested; the others have not been confirmed in play yet.
 - **Developer**: the game's own performance bar and collision boxes, and a few display switches.

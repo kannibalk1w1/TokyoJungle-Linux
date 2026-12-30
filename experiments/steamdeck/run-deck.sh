@@ -7,6 +7,7 @@
 #   performance  1x, 60 fps, FXAA (default)
 #   balanced     2x render scale, 30 fps
 #   quality      3x render scale, 30 fps (lower in heavy scenes)
+#   battery      1x, locked 30 fps, FXAA
 # ps3-buttons    keep the PS3 button prompts (default: Deck A/B/X/Y)
 # From Steam, words go in Launch Options after %command%, e.g. "%command% balanced".
 #
@@ -29,15 +30,16 @@ WORDS=("$@")
 [ ${#WORDS[@]} -eq 0 ] && [ -f "$HERE/settings.txt" ] && { read -r -a WORDS < <(grep -v '^#' "$HERE/settings.txt" | tr '\n' ' ') || true; }
 for w in "${WORDS[@]}"; do
   case "$w" in
-    quality|balanced|performance) PRESET="$w" ;;
+    quality|balanced|performance|battery) PRESET="$w" ;;
     ps3-buttons) PS3_BUTTONS=1 ;;
-    *) echo "unknown option '$w' (presets: quality, balanced, performance; ps3-buttons)" >&2 ;;
+    *) echo "unknown option '$w' (presets: quality, balanced, performance, battery; ps3-buttons)" >&2 ;;
   esac
 done
 case "${PRESET:=performance}" in
   quality)     : "${TJ_DECK_SCALE:=3}" "${TJ_DECK_FPS:=30}" ;;
   balanced)    : "${TJ_DECK_SCALE:=2}" "${TJ_DECK_FPS:=30}" ;;
   performance) : "${TJ_DECK_SCALE:=1}" "${TJ_DECK_FPS:=60}" ;;
+  battery)     : "${TJ_DECK_SCALE:=1}" "${TJ_DECK_FPS:=30}" ;;
 esac
 [ "$PS3_BUTTONS" = 1 ] && : "${TJ_DECK_PROMPTS:=ps3}"
 echo "Tokyo Jungle: ${PRESET} (scale ${TJ_DECK_SCALE}x, ${TJ_DECK_FPS} fps, prompts ${TJ_DECK_PROMPTS:-deck})" >&2
@@ -57,6 +59,8 @@ export PS3RECOMP_VK_KICK="${PS3RECOMP_VK_KICK:-1}"
 # the 16:10 screen instead of leaving black bars ("Fill the screen" in the menu; a saved choice there wins).
 if grep -qs Valve /sys/class/dmi/id/board_vendor; then
   export PS3RECOMP_VK_UI_MAX="${PS3RECOMP_VK_UI_MAX:-2}" PS3RECOMP_VK_WIDE="${PS3RECOMP_VK_WIDE:-1}"
+  # Full graphics clock in busy scenes only ("Full speed in busy scenes" in the menu; a saved choice there wins).
+  export TJ_GPU_CLOCK="${TJ_GPU_CLOCK:-1}"
   # The game's sentences are one pixel wide here: even out and thicken their strokes (0 = as on the PS3).
   export TJ_TEXT_BOOST="${TJ_TEXT_BOOST:-60}"
 fi
