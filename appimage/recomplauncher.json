@@ -23,7 +23,7 @@
     "label": "Building the game from your copy. It downloads six small source files from GitHub, needed to read your package and licence.",
     "done": ["{data}/bin/tokyojungle", "{data}/bin/built-with"]
   },
-  "start": { "program": ["TokyoJungle-x86_64.AppImage"] },
+  "start": { "program": ["TokyoJungle-x86_64.AppImage"], "opens": "game" },
   "config": [
     { "id": "main", "format": "ini", "file": [{ "path": "{data}/launcher.ini" }] }
   ],
