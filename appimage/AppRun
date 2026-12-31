@@ -43,7 +43,7 @@ fi
 # launcher.ini: what RecompLauncher's settings page writes. Words on the command line win.
 ini() { sed -n "s/^$1[ ]*=[ ]*//p" "$TJ_HOME/launcher.ini" 2>/dev/null | tail -1; }
 if [ $# -eq 0 ]; then
-  case "$(ini preset)" in performance|balanced|quality|battery) set -- "$(ini preset)" ;; esac
+  case "$(ini preset)" in performance|sharp|balanced|quality|battery) set -- "$(ini preset)" ;; esac
   [ "$(ini buttons)" = ps3 ] && set -- "$@" ps3-buttons
 fi
 [ "$(ini fullscreen)" = 1 ] && export PS3RECOMP_FULLSCREEN="${PS3RECOMP_FULLSCREEN:-1}"

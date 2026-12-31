@@ -8,6 +8,7 @@
 #   balanced     2x render scale, 30 fps
 #   quality      3x render scale, 30 fps
 #   battery      1x, locked 30 fps, FXAA
+#   sharp        2x, 60 fps; uses the most power
 # ps3-buttons    keep the PS3 button prompts (default: Deck A/B/X/Y)
 # From Steam, words go in Launch Options after %command%, e.g. "%command% balanced".
 #
@@ -30,14 +31,15 @@ WORDS=("$@")
 [ ${#WORDS[@]} -eq 0 ] && [ -f "$HERE/settings.txt" ] && { read -r -a WORDS < <(grep -v '^#' "$HERE/settings.txt" | tr '\n' ' ') || true; }
 for w in "${WORDS[@]}"; do
   case "$w" in
-    quality|balanced|performance|battery) PRESET="$w" ;;
+    quality|balanced|sharp|performance|battery) PRESET="$w" ;;
     ps3-buttons) PS3_BUTTONS=1 ;;
-    *) echo "unknown option '$w' (presets: quality, balanced, performance, battery; ps3-buttons)" >&2 ;;
+    *) echo "unknown option '$w' (presets: quality, balanced, sharp, performance, battery; ps3-buttons)" >&2 ;;
   esac
 done
 case "${PRESET:=performance}" in
   quality)     : "${TJ_DECK_SCALE:=3}" "${TJ_DECK_FPS:=30}" ;;
   balanced)    : "${TJ_DECK_SCALE:=2}" "${TJ_DECK_FPS:=30}" ;;
+  sharp)       : "${TJ_DECK_SCALE:=2}" "${TJ_DECK_FPS:=60}" ;;
   performance) : "${TJ_DECK_SCALE:=1}" "${TJ_DECK_FPS:=60}" ;;
   battery)     : "${TJ_DECK_SCALE:=1}" "${TJ_DECK_FPS:=30}" ;;
 esac
