@@ -9,8 +9,8 @@ cd "$R"
 
 # name                     url                                                   revision
 REPOS=(
-  "ps3recomp               https://github.com/kannibalk1w1/ps3recomp.git          94494305e204562c3870b29f50fd25facb5cb844"
-  "tokyojungle             https://github.com/kannibalk1w1/tokyojungle.git        cf6b0481acdcc1a6571835483992327a7089e911"
+  "ps3recomp               https://github.com/kannibalk1w1/ps3recomp.git          d2d422001bb0f73ebf0c8702b72e42267cfceda1"
+  "tokyojungle             https://github.com/kannibalk1w1/tokyojungle.git        96adb44643abd7d4eebd92865d8f51f00d5a43c3"
   "ps3recomp-upstream      https://github.com/sp00nznet/ps3recomp.git             e85647a33ce5f9391788f0e3f52ab395a7fe6a89"
   "research/Vulkan-Headers https://github.com/KhronosGroup/Vulkan-Headers.git     27673755cc88467e5d201001df7152475275a97f"
   "research/resistance-recomp https://github.com/erikomis/resistance-recomp.git   72fae9fdeed08c1ae4369aab3fcdde05c83b870d"

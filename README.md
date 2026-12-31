@@ -125,6 +125,8 @@ Press **L3 + R3** (both sticks in) on a controller, or **F1** on a keyboard. The
 - **Graphics**: change the profile, render scale (1x to 4x), frame rate (30 or 60) and FXAA while playing, or show the
   frame rate. **Fill the screen** removes the black bars on a screen that is not 16:9 (Steam Deck, ultrawide) by showing more
   of the city; menus stay 16:9. It is on by default on a Steam Deck. **Sharper upscaling (FSR)** helps a low render scale on a 1080p or larger screen.
+  **HUD position** puts the life, hunger and stamina bars, the time line and the minimap at the edges of the screen (on by
+  default on a Steam Deck), and **HUD size** makes them smaller.
   The **Battery saver** profile is 1x with a locked 30 fps: about 10 W on a Steam Deck instead of 13 to 15.
   **Full speed in busy scenes** (Steam Deck only, on by default) raises the graphics clock to 1600 MHz when frames come late,
   and gives it back when the scene gets easier, when it does not help, and when the game ends. It costs about 1 W while it is up.
