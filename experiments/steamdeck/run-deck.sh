@@ -61,6 +61,8 @@ if grep -qs Valve /sys/class/dmi/id/board_vendor; then
   export PS3RECOMP_VK_UI_MAX="${PS3RECOMP_VK_UI_MAX:-2}" PS3RECOMP_VK_WIDE="${PS3RECOMP_VK_WIDE:-1}"
   # The bars, time line and minimap sit at the edges of the screen ("HUD position" in the menu; a saved choice wins).
   export PS3RECOMP_VK_HUD_EDGES="${PS3RECOMP_VK_HUD_EDGES:-1}"
+  # The game asks for a weak rumble, hard to feel on a Deck ("Rumble" in the menu; a saved choice wins).
+  export PS3RECOMP_PAD_RUMBLE="${PS3RECOMP_PAD_RUMBLE:-180}"
   # Full graphics clock in busy scenes only ("Full speed in busy scenes" in the menu; a saved choice there wins).
   export TJ_GPU_CLOCK="${TJ_GPU_CLOCK:-1}"
   # The game's sentences are one pixel wide here: even out and thicken their strokes (0 = as on the PS3).
