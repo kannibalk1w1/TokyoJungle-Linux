@@ -5,8 +5,8 @@ translated to C/C++ and compiled for x86-64, then run on a reimplementation of t
 ([ps3recomp](https://github.com/sp00nznet/ps3recomp)) with a Vulkan renderer. It is not an emulator.
 
 - Plays Survival mode on Linux desktops and on the Steam Deck (Game Mode, controller, Deck A/B/X/Y button prompts).
-- Renders at 1x to 4x the PS3 resolution. On the Deck: 60 fps at 1x (59.9 on average in a heavy Survival
-  scene), or up to 30 fps at 3x (about 23 in the same scene).
+- Renders at 1x to 4x the PS3 resolution. On the Deck: 60 fps at 1x, also in the busiest Survival
+  streets tested, or 30 fps at 2x and 3x.
 - Has an in-game menu for graphics settings and cheats (L3 + R3, or F1).
 - This repository holds only scripts and tooling. **It contains no game code or data.** You build from your own copy of
   the game, and the result is for you alone: never share `game/`, `build/` or the Deck package, because they contain
@@ -62,9 +62,9 @@ again after updating and it reuses what is already done.
 
 | Preset (`play.sh <preset>`) | Render scale | Frame rate |
 | --- | --- | --- |
-| `performance` (default) | 1x (1280×720) + FXAA | 60 (Deck: dips to 50-58 in the busiest scenes) |
+| `performance` (default) | 1x (1280×720) + FXAA | 60 |
 | `balanced` | 2x (2560×1440) | 30 |
-| `quality` | 3x (3840×2160) | 30 (Deck: about 23 in heavy scenes) |
+| `quality` | 3x (3840×2160) | 30 |
 | `battery` | 1x (1280×720) + FXAA | 30, locked |
 
 On a screen of 1080p or more, text and icons are drawn at the screen's sharpness in every preset.

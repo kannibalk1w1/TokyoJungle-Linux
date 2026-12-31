@@ -6,7 +6,7 @@
 # Presets (or put one in ~/TokyoJungle/settings.txt, e.g. "quality"):
 #   performance  1x, 60 fps, FXAA (default)
 #   balanced     2x render scale, 30 fps
-#   quality      3x render scale, 30 fps (lower in heavy scenes)
+#   quality      3x render scale, 30 fps
 #   battery      1x, locked 30 fps, FXAA
 # ps3-buttons    keep the PS3 button prompts (default: Deck A/B/X/Y)
 # From Steam, words go in Launch Options after %command%, e.g. "%command% balanced".
@@ -14,7 +14,7 @@
 # Advanced (environment, override the preset): TJ_DECK_SCALE=1..4,
 # TJ_DECK_FPS=30|60, TJ_DECK_AA=fxaa|off|mlaa, TJ_DECK_PROMPTS=deck|ps3,
 # TJ_DECK_GPU_PIN=1, TJ_LOG=<file>. Details:
-# - 4x is GPU-bound near 20 fps; 60 fps holds at 1x only.
+# - 60 fps holds at 1x; at 2x it dips to 52-55 in the densest scenes, 3x reaches 40-42 there.
 # - The game switches itself between a 60 and a 30 fps mode; 30 holds the 30
 #   mode (no switching), 60 keeps the 60 mode unless nine frames in a row miss.
 # - fxaa is host FXAA on the GPU in place of the game's SPU MLAA, which halves
